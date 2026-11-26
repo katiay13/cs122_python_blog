@@ -4,107 +4,140 @@
         "dialogue": "I wonder if anyone's home...",
         "image": "castle/castle_exterior.jpg",
         "hotspots": [
-            {"id": "castle_doors", "type": "exit", "label": "Castle Doors", "target": "entrance_hall"}
+            {"id": "castle_doors", "type": "exit", "label": "Castle", "target": "entrance_hall",
+             "x": 48.25, "y": 24.74, "w": 21.88, "h": 43.21}
         ]
     },
 
     "entrance_hall": {
         "name": "Entrance Hall",
         "dialogue": "Where's the guards?",
+        "image": "castle/entrance_hall.jpg",
         "hotspots": [
-            {"id": "kitchen_door", "type": "exit", "label": "Door to Kitchen", "target": "kitchen"},
-            {"id": "stairs", "type": "exit", "label": "Up the stairs", "target": "upstairs"},
+            {"id": "kitchen_door", "type": "exit", "label": "Door to Kitchen", "target": "kitchen",
+             "x": 7.62, "y": 6.65, "w": 18.94, "h": 48.64},
+            {"id": "stairs", "type": "exit", "label": "Up the stairs", "target": "upstairs",
+             "x": 36.94, "y": 1.41, "w": 27.06, "h": 50.52},
             {"id": "library_door", "type": "exit", "label": "Door to Library", "target": "library", 
-            "requires": "library_key", "not_yet_text": "It's locked..."}
+             "requires": "library_key", "not_yet_text": "It's locked...",
+             "x": 76.38, "y": 6.19, "w": 19.19, "h": 47.99}
         ]
     },
 
     "kitchen": {
         "name": "Kitchen",
         "dialogue": "Smells like something was baking... a long time ago.",
+        "image": "castle/kitchen.jpg",
         "hotspots": [
-            {"id": "pot", "type": "look", "label": "Pot", "text": "The soup's gone cold."},
-            {"id": "outside_door", "type": "exit", "label": "Door to Outside", "target": "garden"},
-            {"id": "kitchen_door", "type": "exit", "label": "Kitchen Door", "target": "entrance_hall"}
+            {"id": "pot", "type": "look", "label": "Pot", "text": "The soup's gone cold.",
+             "x": 40.25, "y": 27.46, "w": 10.69, "h": 15.84},
+            {"id": "outside_door", "type": "exit", "label": "Door to Outside", "target": "garden",
+             "x": 0, "y": 20.06, "w": 8.44, "h": 42.36},
+            {"id": "kitchen_door", "type": "exit", "label": "Kitchen Door", "target": "entrance_hall",
+             "x": 88.62, "y": 18.46, "w": 10.94, "h": 41.99}
         ]
     },
 
     "upstairs": {
         "name": "Upstairs",
         "dialogue": "Looks like there's more to explore.",
+        "image": "castle/upstairs.jpg",
         "hotspots": [
-            {"id": "princess_room_door", "type": "exit", "label": "Princess's Room Door", "target": "princess_room"},
-            {"id": "throne_room_door", "type": "exit", "label": "Throne Room Door", "target": "throne_room"},
-            {"id": "downstairs", "type": "exit", "label": "Down the stairs", "target": "entrance_hall"}
+            {"id": "princess_room_door", "type": "exit", "label": "Princess's Room Door", "target": "princess_room",
+             "x": 65.69, "y": 4.31, "w": 22.06, "h": 68.98},
+            {"id": "throne_room_door", "type": "exit", "label": "Throne Room Door", "target": "throne_room",
+             "x": 14.0, "y": 4.78, "w": 22.06, "h": 69.92},
+            {"id": "downstairs", "type": "exit", "label": "Down the stairs", "target": "entrance_hall",
+             "x": 38.94, "y": 94.47, "w": 25.69, "h": 5.53}
         ]
     },
 
     "library": {
         "name": "Library",
         "dialogue": "... A library?",
+        "image": "castle/library.jpg",
         "hotspots": [
-            {"id": "library_door", "type": "exit", "label": "Library Door", "target": "entrance_hall"},
-            {"id": "book_pile", "type": "look", "label": "Book Pile", "text": "I guess the princess does a lot of reading."},
+            {"id": "library_door", "type": "exit", "label": "Library Door", "target": "entrance_hall",
+             "x": 0, "y": 20.9, "w": 13.06, "h": 64.48},
+            {"id": "book_pile", "type": "look", "label": "Book Pile", "text": "I guess the princess does a lot of reading.",
+             "x": 28.81, "y": 74.7, "w": 16.25, "h": 23.99},
             {"id": "mystery_book", "type": "look", "label": "Mysterious Book", "gives": "read_recipe", 
-            "text": "What was she reading...", "done_text": "I already have the recipe instructions."}
+             "text": "What was she reading...", "done_text": "I already have the recipe instructions.",
+             "x": 47.5, "y": 62.98, "w": 19.31, "h": 9.28}
         ]
     },
 
     "garden": {
         "name": "Garden",
         "dialogue": "I guess nature's the only thing surviving without these people.",
+        "image": "castle/garden.jpg",
         "alt_dialogue": {
             "requires": ["whisker", "jewel", "bell"],
-            "text": "Was that always there?"
+            "text": "Was that always there?",
+            "image": "castle/garden_w_witch.jpg"
         },
         "hotspots": [
             {"id": "cat", "type": "look", "label": "Cat", "requires": "read_recipe", "gives": "whisker", 
-            "not_yet_text": "Even the cat's in REM?", "text": "Sorry kitty...", "done_text": "That would just be mean."},
-            {"id": "whisker", "type": "collect", "label": "Whisker", "requires": "read_recipe"},
-            {"id": "witch_den", "type": "exit", "label": "Witch's Den", "requires": ["whisker", "jewel", "bell"], "hidden": true},
-            {"id": "kitchen_door", "type": "exit", "label": "Kitchen Door", "target": "kitchen"}
+             "not_yet_text": "Even the cat's in REM?", "text": "Sorry kitty...", "done_text": "That would just be mean.",
+             "x": 22.12, "y": 83.79, "w": 28.88, "h": 14.71},
+            {"id": "witch_den", "type": "exit", "label": "Witch's Den", "requires": ["whisker", "jewel", "bell"], "hidden": true, 
+             "target": "witch_den", "not_yet_text": "Was that always there?",
+             "x": 10.94, "y": 7.87, "w": 14.25, "h": 26.05},
+            {"id": "kitchen_door", "type": "exit", "label": "Path", "target": "kitchen",
+             "x": 71.0, "y": 41.99, "w": 23.0, "h": 38.8}
         ]
     },
 
     "princess_room": {
         "name": "Princess' Room",
         "dialogue": "I think her favorite color's pink.",
+        "image": "castle/princess_room.jpg",
         "hotspots": [
             {"id": "crown", "type": "look", "label": "Crown", "requires": "read_recipe", "gives": "jewel", 
-            "not_yet_text": "I'm not a thief, I'm not a thief...", "text": "That'll do...", 
-            "done_text": "I said I'm not a thief!"},
+             "not_yet_text": "I'm not a thief, I'm not a thief...", "text": "That'll do...", 
+             "done_text": "I said I'm not a thief!",
+             "x": 64.0, "y": 50.23, "w": 7.81, "h": 9.56},
             {"id": "vanity", "type": "look", "label": "Vanity", "gives": "library_key", 
-            "text": "It's not an invasion of privacy if I'm looking for clues...", "done_text": "Just ribbons left."},
-            {"id": "princess_room_door", "type": "exit", "label": "Door", "target": "upstairs"}
+             "text": "It's not an invasion of privacy if I'm looking for clues...", "done_text": "Just ribbons left.",
+             "x": 81.19, "y": 38.24, "w": 18.81, "h": 51.36},
+            {"id": "princess_room_door", "type": "exit", "label": "Door", "target": "upstairs",
+             "x": 7.19, "y": 5.53, "w": 11.19, "h": 69.63}
         ]
     },
 
     "throne_room": {
         "name": "Throne Room",
         "dialogue": "I thought the throne would be bigger...",
+        "image": "castle/throne_room.jpg",
         "hotspots": [
-            {"id": "king", "type": "look", "label": "King", "text": "Not so powerful now, I guess."},
+            {"id": "king", "type": "look", "label": "King", "text": "Not so powerful now, I guess.",
+             "x": 5.19, "y": 38.05, "w": 27.38, "h": 49.95},
             {"id": "jester", "type": "look", "label": "Jester", "requires": "read_recipe", 
-            "gives": "bell", "not_yet_text": "I wonder how much he gets paid to dress like this.", 
-            "text": "Of course, his hat!", "done_text": "I don't need another."},
-            {"id": "throne_room_door", "type": "exit", "label": "Throne Room Door", "target": "upstairs"}
+             "gives": "bell", "not_yet_text": "I wonder how much he gets paid to dress like this.", 
+             "text": "Of course, his hat!", "done_text": "I don't need another.",
+             "x": 35.19, "y": 76.01, "w": 33.69, "h": 20.43},
+            {"id": "throne_room_door", "type": "exit", "label": "Throne Room Door", "target": "upstairs",
+             "x": 80.81, "y": 37.77, "w": 9.19, "h": 37.86}
         ]
     },
 
     "witch_den": {
         "name": "Witch's Den",
         "dialogue": "I better hurry before the witch gets back!",
+        "image": "castle/witch_den.jpg",
         "hotspots": [
-            {"id": "crystal_ball", "type": "look", "label": "Crystal Ball", "text": "I wonder what it would show me- Focus!"},
+            {"id": "cauldron_look", "type": "look", "label": "Cauldron", "gives": "found_cauldron", "hide_when_done": true,
+             "text": "That must be where I make the brew! It still needs ingredients.",
+             "x": 27.56, "y": 42.17, "w": 25.62, "h": 36.74},
             {"id": "add_whisker", "type": "look", "label": "Add Whisker",
-             "gives": "whisker_in_pot", "hide_when_done": true},
+             "requires": "found_cauldron", "hidden": true, "gives": "whisker_in_pot", "hide_when_done": true},
             {"id": "add_jewel", "type": "look", "label": "Add Jewel",
-             "gives": "jewel_in_pot", "hide_when_done": true},
+             "requires": "found_cauldron", "hidden": true, "gives": "jewel_in_pot", "hide_when_done": true},
             {"id": "add_bell", "type": "look", "label": "Add Bell",
-             "gives": "bell_in_pot", "hide_when_done": true},
+             "requires": "found_cauldron", "hidden": true, "gives": "bell_in_pot", "hide_when_done": true},
             {"id": "cauldron", "type": "exit", "label": "Cauldron", "target": "brew",
-             "requires": ["whisker_in_pot", "jewel_in_pot", "bell_in_pot"],
-             "not_yet_text": "That must be where I make the brew! It still needs ingredients."}
+             "requires": ["whisker_in_pot", "jewel_in_pot", "bell_in_pot"], "hidden": true,
+             "x": 27.56, "y": 42.17, "w": 25.62, "h": 36.74}
         ]
     },
 
@@ -112,7 +145,8 @@
         "name": "Witch's Brew",
         "dialogue": "I put in all three ingredients, and then...",
         "hotspots": [
-            {"id": "continue", "type": "exit", "label": "Continue", "target": "ending"}
+            {"id": "continue", "type": "exit", "label": "Continue", "target": "ending",
+             "x": 0, "y": 0, "w": 100, "h": 100}
         ]
     },
 
