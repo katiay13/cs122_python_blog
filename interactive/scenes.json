@@ -63,6 +63,7 @@
              "x": 28.81, "y": 74.7, "w": 16.25, "h": 23.99},
             {"id": "mystery_book", "type": "look", "label": "Mysterious Book", "gives": "read_recipe", 
              "text": "What was she reading...", "done_text": "I already have the recipe instructions.",
+             "popup": "castle/recipe.png",
              "x": 47.5, "y": 62.98, "w": 19.31, "h": 9.28}
         ]
     },
@@ -99,6 +100,7 @@
              "x": 64.0, "y": 50.23, "w": 7.81, "h": 9.56},
             {"id": "vanity", "type": "look", "label": "Vanity", "gives": "library_key", 
              "text": "It's not an invasion of privacy if I'm looking for clues...", "done_text": "Just ribbons left.",
+             "popup": "castle/key.png",
              "x": 81.19, "y": 38.24, "w": 18.81, "h": 51.36},
             {"id": "princess_room_door", "type": "exit", "label": "Door", "target": "upstairs",
              "x": 7.19, "y": 5.53, "w": 11.19, "h": 69.63}
@@ -127,14 +129,23 @@
         "image": "castle/witch_den.jpg",
         "hotspots": [
             {"id": "cauldron_look", "type": "look", "label": "Cauldron", "gives": "found_cauldron", "hide_when_done": true,
-             "text": "That must be where I make the brew! It still needs ingredients.",
+             "text": "That must be where I make the brew! The recipe said jewel, then bell, then whisker.",
              "x": 27.56, "y": 42.17, "w": 25.62, "h": 36.74},
-            {"id": "add_whisker", "type": "look", "label": "Add Whisker",
-             "requires": "found_cauldron", "hidden": true, "gives": "whisker_in_pot", "hide_when_done": true},
-            {"id": "add_jewel", "type": "look", "label": "Add Jewel",
-             "requires": "found_cauldron", "hidden": true, "gives": "jewel_in_pot", "hide_when_done": true},
-            {"id": "add_bell", "type": "look", "label": "Add Bell",
-             "requires": "found_cauldron", "hidden": true, "gives": "bell_in_pot", "hide_when_done": true},
+            {"id": "add_jewel", "type": "look", "label": "Add Jewel", "icon": "castle/jewel.png",
+             "hidden": true, "show_requires": "found_cauldron", "requires": "found_cauldron",
+             "gives": "jewel_in_pot", "hide_when_done": true,
+             "text": "In goes the jewel...",
+             "x": 86.5, "y": 16, "w": 10, "h": 15},
+            {"id": "add_bell", "type": "look", "label": "Add Bell", "icon": "castle/bell.png",
+             "hidden": true, "show_requires": "found_cauldron", "requires": "jewel_in_pot",
+             "gives": "bell_in_pot", "hide_when_done": true,
+             "not_yet_text": "The jewel goes in first...", "text": "Now the bell...",
+             "x": 86.5, "y": 38, "w": 10, "h": 15},
+            {"id": "add_whisker", "type": "look", "label": "Add Whisker", "icon": "castle/whisker.png",
+             "hidden": true, "show_requires": "found_cauldron", "requires": "bell_in_pot",
+             "gives": "whisker_in_pot", "hide_when_done": true,
+             "not_yet_text": "Not yet... the whisker goes in last.", "text": "And finally, the whisker!",
+             "x": 86.5, "y": 60, "w": 10, "h": 15},
             {"id": "cauldron", "type": "exit", "label": "Cauldron", "target": "brew",
              "requires": ["whisker_in_pot", "jewel_in_pot", "bell_in_pot"], "hidden": true,
              "x": 27.56, "y": 42.17, "w": 25.62, "h": 36.74}
@@ -144,6 +155,17 @@
     "brew": {
         "name": "Witch's Brew",
         "dialogue": "I put in all three ingredients, and then...",
+        "image": "castle/witch_den_brew.jpg",
+        "hotspots": [
+            {"id": "continue", "type": "exit", "label": "Continue", "target": "cured_castle",
+             "x": 0, "y": 0, "w": 100, "h": 100}
+        ]
+    },
+
+    "cured_castle": {
+        "name": "The Curse Is Broken",
+        "dialogue": "The whole castle started to glow...",
+        "image": "castle/cured_castle.jpg",
         "hotspots": [
             {"id": "continue", "type": "exit", "label": "Continue", "target": "ending",
              "x": 0, "y": 0, "w": 100, "h": 100}
@@ -153,6 +175,7 @@
     "ending": {
         "name": "A Royal Thank You",
         "dialogue": "The king woke up and gave me a medallion and a pot of treasure.",
+        "image": "castle/royal_thanks.jpg",
         "is_ending": true,
         "hotspots": []
     }

@@ -68,7 +68,7 @@ def play():
         scenes = json.load(f)   # store json text as python dict
     scene = scenes[scene_id]    # grabs scene's data (name, dialogue, hotspots)
 
-    # POST: button was clicked -> update the game state, then redirect
+    # POST: a button was clicked -> update the game state, then redirect
     if request.method == "POST":
         clicked_id = request.form.get("hotspot")
         flags = session.get("flags", [])
@@ -77,7 +77,6 @@ def play():
         for hotspot in scene["hotspots"]:
             if hotspot["id"] == clicked_id:
                 requires = hotspot.get("requires")
-                print(clicked_id, requires, flags)
                 gives = hotspot.get("gives")
 
                 if gives and gives in flags:
@@ -87,6 +86,8 @@ def play():
                 else:
                     if gives:
                         flags.append(gives)
+                    if hotspot.get("popup"):            # one-time image (recipe, key)
+                        session["popup"] = hotspot["popup"]
                     if hotspot["type"] == "exit":
                         session["scene"] = hotspot["target"]
                     message = hotspot.get("text")
@@ -101,30 +102,41 @@ def play():
     visible_hotspots = []
 
     for hotspot in scene["hotspots"]:
-        # hidden: only show when player has everything required
-        if hotspot.get("hidden") and not has_all(flags, hotspot.get("requires")):
+        # hidden: only show when player has everything required to SEE it
+        # (show_requires if the hotspot has one, otherwise its normal requires)
+        show_req = hotspot.get("show_requires", hotspot.get("requires"))
+        if hotspot.get("hidden") and not has_all(flags, show_req):
             continue
         # hide_when_done: stop showing when its flag has been given
         if hotspot.get("hide_when_done") and hotspot.get("gives") in flags:
             continue
         visible_hotspots.append(hotspot)
 
+    # pick the default image and line; alt_dialogue overrides them if its requirements are met
     image = scene.get("image")
     default_dialogue = scene["dialogue"]
     alt = scene.get("alt_dialogue")
     if alt and has_all(flags, alt["requires"]):
         default_dialogue = alt["text"]
-        if alt.get("image"):
+        if alt.get("image"):        # only swap the image if the alt has one
             image = alt["image"]
+
+    # a click message (look_text) wins over the default, and is removed after showing once
     dialogue = session.pop("look_text", default_dialogue)
+
+    # a pop-up image shows once, then is removed
+    popup = session.pop("popup", None)
+
     return render_template("castle.html", scene=scene, dialogue=dialogue,
-                            image=image, hotspots=visible_hotspots, flags=flags)
+                            image=image, hotspots=visible_hotspots, flags=flags,
+                            popup=popup)
 
 @app.route("/mysterious-castle/restart")
 def restart():
     session.pop("scene", None)
     session.pop("look_text", None)
     session.pop("flags", None)
+    session.pop("popup", None)
     return redirect(url_for("play"))
 
 # NEEDS to stay at BOTTOM of file

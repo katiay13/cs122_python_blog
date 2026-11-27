@@ -3,7 +3,7 @@
     <head>
         <title>{{ scene.name }}</title>
         <style>
-            /* page: black background, no scrollbar, scene centered */
+            /* page: black background, no scrollbars, game centered */
             body {
                 margin: 0;
                 background: black;
@@ -15,30 +15,55 @@
                 font-family: Georgia, serif;
             }
 
-            /* the frame everything is layered inside of */
+            /* vertically stacks the scene image and dialogue strip */
+            .game {
+                width: min(100vw, calc(86vh * 1600 / 1067));     /* 86vh for the image + 14vh for the dialogue = 100vh */
+            }
+
+            /* the frame for the image and hotspots */
             .scene {
                 position: relative;                               /* children with position:absolute are placed relative to this */
-                width: min(100vw, calc(100vh * 1600 / 1067));     /* as big as fits on screen */
+                width: 100%;                                      /* same width as .game */
                 aspect-ratio: 1600 / 1067;                        /* always the same shape as the images */
             }
 
-            /* image fills the frame exactly */
-            .scene img {
+            /* scene image fills the frame exactly */
+            .scene > img {
                 width: 100%;
                 height: 100%;
                 display: block;
             }
 
-            /* positioned hotspots: invisible, glow on hover */
+            /* ingredient sidebar panel on the right edge (witch's den) */
+            .sidebar {
+                position: absolute;
+                left: 85%;
+                top: 12%;
+                width: 13%;
+                height: 68%;
+                background: rgba(20, 12, 8, 0.75);
+                border: 2px solid #8a6a3a;
+                border-radius: 10px;
+                box-sizing: border-box;
+                pointer-events: none;                             /* clicks go to the icon buttons, not the panel */
+            }
+
+            /* positioned hotspots: invisible, hand cursor on hover */
             .hotspot {
                 position: absolute;
                 background: transparent;
                 border: none;
+                padding: 0;
                 cursor: pointer;
+                z-index: 1;                                       /* sits above the sidebar panel */
             }
-            .hotspot:hover {
-                background: rgba(255, 255, 255, 0.15);
-                box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+
+            /* ingredient icons fill their button without stretching */
+            .hotspot img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                display: block;
             }
 
             /* debug mode: make hotspots visible while lining them up */
@@ -50,25 +75,37 @@
             /* hotspots that don't have x/y/w/h yet show as a normal button row */
             .fallback {
                 position: absolute;
-                bottom: 18%;
+                bottom: 4%;
                 left: 0;
                 width: 100%;
                 text-align: center;
             }
 
-            /* dialogue box along the bottom */
-            .dialogue {
+            /* pop-up overlay (recipe, key): covers the scene, click anywhere to close */
+            .popup {
                 position: absolute;
-                bottom: 3%;
-                left: 5%;
-                width: 90%;
-                box-sizing: border-box;
-                padding: 1.5% 2%;
-                background: rgba(0, 0, 0, 0.7);
+                inset: 0;                                         /* top/right/bottom/left all 0 = cover the whole scene */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 2;                                       /* above hotspots, so nothing behind it is clickable */
+                cursor: pointer;
+            }
+            .popup img {
+                max-width: 100%;                                  /* shrink big images to fit... */
+                max-height: 100%;                                 /* ...but never enlarge small ones */
+            }
+
+            /* dialogue strip below the image */
+            .dialogue {
+                height: 14vh;
+                box-sizing: border-box;                           /* padding stays inside the 14vh */
+                padding: 1.5vh 2.5%;
+                background: #111;
                 color: white;
-                font-size: 1.4vw;
-                border-radius: 8px;
-                pointer-events: none;   /* clicks pass through to hotspots underneath */
+                font-size: 2.6vh;
+                border-top: 1px solid #333;
             }
 
             /* play again link on the ending */
@@ -82,38 +119,56 @@
         </style>
     </head>
     <body>
-        {# remove "debug" when hotspots line up #}
-        <div class="scene debug">
-            {% if image %}
-                <img src="{{ url_for('static', filename=image) }}" alt="{{ scene.name }}">
-            {% endif %}
+        <div class="game">
+            {# add "debug" to the class (class="scene debug") to see hotspots while lining them up #}
+            <div class="scene">
+                {% if image %}
+                    <img src="{{ url_for('static', filename=image) }}" alt="{{ scene.name }}">
+                {% endif %}
 
-            <form method="post">    {# clicking on button sends POST to URL #}
-                {# hotspots WITH coordinates: placed on the image #}
-                {% for hotspot in hotspots %}
-                    {% if hotspot.x is defined %}
-                        <button class="hotspot" name="hotspot" value="{{ hotspot.id }}" title="{{ hotspot.label }}"
-                            style="left: {{ hotspot.x }}%; top: {{ hotspot.y }}%; width: {{ hotspot.w }}%; height: {{ hotspot.h }}%;">
-                        </button>
-                    {% endif %}
-                {% endfor %}
+                {# sidebar panel: shows whenever at least one ingredient icon is visible #}
+                {% if hotspots | selectattr('icon', 'defined') | list %}
+                    <div class="sidebar"></div>
+                {% endif %}
 
-                {# hotspots WITHOUT coordinates yet: shown as normal buttons #}
-                <div class="fallback">
+                <form method="post">    {# clicking on button sends a POST to the URL the page is on #}
+                    {# hotspots WITH coordinates: placed on the image #}
                     {% for hotspot in hotspots %}
-                        {% if hotspot.x is not defined %}
-                            <button name="hotspot" value="{{ hotspot.id }}">{{ hotspot.label }}</button>
+                        {% if hotspot.x is defined %}
+                            <button class="hotspot" name="hotspot" value="{{ hotspot.id }}" title="{{ hotspot.label }}"
+                                style="left: {{ hotspot.x }}%; top: {{ hotspot.y }}%; width: {{ hotspot.w }}%; height: {{ hotspot.h }}%;">
+                                {% if hotspot.icon %}
+                                    <img src="{{ url_for('static', filename=hotspot.icon) }}" alt="{{ hotspot.label }}">
+                                {% endif %}
+                            </button>
                         {% endif %}
                     {% endfor %}
-                </div>
-            </form>
 
+                    {# hotspots WITHOUT coordinates yet: shown as normal buttons #}
+                    <div class="fallback">
+                        {% for hotspot in hotspots %}
+                            {% if hotspot.x is not defined %}
+                                <button name="hotspot" value="{{ hotspot.id }}">{{ hotspot.label }}</button>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </form>
+
+                {# only the ending scene has is_ending, so the link only shows there #}
+                {% if scene.is_ending %}
+                    <a class="restart" href="{{ url_for('restart') }}">Play Again</a>
+                {% endif %}
+
+                {# pop-up: a link back to the game, so clicking anywhere closes it #}
+                {% if popup %}
+                    <a class="popup" href="{{ url_for('play') }}">
+                        <img src="{{ url_for('static', filename=popup) }}" alt="">
+                    </a>
+                {% endif %}
+            </div>
+
+            {# dialogue sits below the image, so it never covers the art #}
             <div class="dialogue">{{ dialogue }}</div>
-
-            {# only the ending scene has is_ending, so the link only shows there #}
-            {% if scene.is_ending %}
-                <a class="restart" href="{{ url_for('restart') }}">Play Again</a>
-            {% endif %}
         </div>
     </body>
 </html>
