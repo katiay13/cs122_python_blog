@@ -1,8 +1,82 @@
 {# Use from base.html (head, nav, footer) #}
 {% extends "base.html" %}
 
-{# Will replace empty content block in base.html #}
+{# Fill in head block with script font & homepage styles#}
+{% block head %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+{% endblock %}
+
+{# empty blocks means no nav or footer on homepage #}
+{% block nav %}{% endblock %}
+{% block footer %}{% endblock %}
+
 {% block content %}
-    <h1>The Pythonistas</h1>
-    <p>Welcome to our website!</p>
+<div class="home">
+
+    <!-- Top-left corner: site name -->
+    <div class="corner corner-left">
+        <div>the pythonistas</div>
+        <div class="sub">fashion / music / interactive</div>
+    </div>
+
+    <!-- Top-right corner: about us link -->
+    <div class="corner corner-right">
+        <a href="{{ url_for('developers') }}" class="about-link">about us →</a>
+        <div class="sub">cs 122 · fall 2026</div>
+    </div>
+
+    <!-- Big decorations -->
+    <h1 class="hello">hello</h1>
+    <div class="welcome" aria-hidden="true">welcome</div>
+
+    <div class="asterisk asterisk-1" aria-hidden="true">*</div>
+    <div class="asterisk asterisk-2" aria-hidden="true">*</div>
+
+    <!-- The three main links -->
+    <nav class="doors">
+
+        <!-- 01: Fashion -->
+        <a href="{{ url_for('fashion_reviews') }}" class="door">
+            <span class="door-num" aria-hidden="true">01</span>
+            <span class="door-icon">
+                <img class="icon-black" src="{{ url_for('static', filename='icons/shirt.png') }}" alt="">
+                <img class="icon-pink" src="{{ url_for('static', filename='icons/shirt-pink.png') }}" alt="">
+            </span>
+            <span class="door-label">fashion</span>
+            <span class="door-caption">archive - vintage - y2k - fits</span>
+        </a>
+
+        <!-- 02: Music -->
+        <a href="{{ url_for('music_reviews') }}" class="door">
+            <span class="door-num" aria-hidden="true">02</span>
+            <span class="door-icon">
+                <img class="icon-black" src="{{ url_for('static', filename='icons/note.png') }}" alt="">
+                <img class="icon-pink" src="{{ url_for('static', filename='icons/note-pink.png') }}" alt="">
+            </span>
+            <span class="door-label">music</span>
+            <span class="door-caption">reviews - ratings - on repeat</span>
+        </a>
+
+        <!-- 03: Interactive game -->
+        <a href="{{ url_for('play') }}" class="door">
+            <span class="door-num" aria-hidden="true">03</span>
+            <span class="door-icon">
+                <img class="icon-black" src="{{ url_for('static', filename='icons/book.png') }}" alt="">
+                <img class="icon-pink" src="{{ url_for('static', filename='icons/book-pink.png') }}" alt="">
+            </span>
+            <span class="door-label">game</span>
+            <span class="door-caption">a point-and-click adventure</span>
+        </a>
+
+    </nav>
+
+    <!-- Bottom strip: fine print, one item each side -->
+    <div class="bottom-strip">
+        <span>outfits - albums - a sleepy castle - + more</span>
+        <span>san jose, ca</span>
+    </div>
+
+</div>
 {% endblock %}

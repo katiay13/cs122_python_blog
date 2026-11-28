@@ -9,10 +9,15 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 
+    {# empty slot so a page can add its own CSS or fonts #}
+    {% block head %}{% endblock %}
+
 </head>
 
 <body>
     <!-- Navigation bar for each page -->
+     {# wrapped in a block so a page can remove it #}
+     {% block nav %}
      <nav>
         <a href="{{ url_for('index') }}">Home</a>
 
@@ -21,8 +26,8 @@
         <a href="{{ url_for('fashion_reviews') }}">Fashion Reviews</a>
         <a href="#">Interactive</a>
         <a href="{{ url_for('developers') }}">Developers</a>
-
      </nav>
+     {% endblock %}
 
      <!-- Main page for content -->
      <main>
@@ -30,6 +35,9 @@
      </main>
 
      <!-- Footer just to show on every page -->
+      {# wrapped in a block so a page can remove it #}
+      {% block footer %}
       <footer>The Pythonistas</footer>
+      {% endblock %}
 </body>
 </html>

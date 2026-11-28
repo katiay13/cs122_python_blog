@@ -1,0 +1,193 @@
+/* home.css: styles for homepage only */
+
+/* ===== 1. main page ===== */
+.home {
+    position: fixed;      /* pin to the browser window, not the parent */
+    inset: 0;             /* top/right/bottom/left all 0 = fills the window */
+    overflow: hidden;     /* cut off anything poking out = no scrollbars */
+    background: #ffffff;
+    color: #111111;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Links inside the homepage: black, no underline, pink on hover */
+.home a {
+    color: #111111;
+    text-decoration: none;
+}
+.home a:hover {
+    color: #e8338f;
+}
+
+/* ===== 2. corners ===== */
+/* Shared by both corners */
+.corner {
+    position: absolute;   /* placed by coordinates inside .home */
+    top: 40px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;    /* tighter line spacing */
+}
+
+/* Side-specific */
+.corner-left {
+    left: 48px;
+}
+.corner-right {
+    right: 48px;
+    text-align: right;    /* lines up text against the right edge */
+}
+
+/* The smaller grey line under each corner */
+.corner .sub {
+    font-weight: 400;     /* normal weight, not bold */
+    color: #555555;
+}
+
+/* Pink underline on "about us" */
+.about-link {
+    border-bottom: 2px solid #e8338f;
+}
+
+/* ===== 3. big decorations ===== */
+/* Giant "hello" */
+.hello {
+    position: absolute;
+    left: 3vw;
+    top: 12vh;
+    margin: 0;               /* remove default margin */
+    font-size: 18vw;         /* 18% of the window width */
+    font-weight: 700;
+    letter-spacing: 0.12em;  /* spread the letters out: h e l l o */
+    line-height: 1;          /* no extra space above/below the letters */
+}
+
+/* Tilted pink script "welcome", sits on top of "hello" */
+.welcome {
+    position: absolute;
+    left: 40vw;
+    top: 21vh;
+    font-family: 'Pinyon Script', cursive;   /* cursive = backup if the font fails */
+    font-size: 7.5vw;
+    color: #e8338f;
+    opacity: 0.9;
+    transform: rotate(-8deg);                /* tilt counter-clockwise */
+}
+
+/* Shared by both asterisks */
+.asterisk {
+    position: absolute;
+    font-weight: 900;            /* extra heavy = chunky asterisk */
+    line-height: 1;
+    color: #e8338f;
+    mix-blend-mode: multiply;    /* black text shows THROUGH the pink */
+    pointer-events: none;        /* clicks pass through to links underneath */
+}
+
+/* Each asterisk's position + size */
+.asterisk-1 {
+    left: 76vw;
+    top: 9vh;
+    font-size: 28vw;
+    opacity: 0.85;
+}
+.asterisk-2 {
+    left: -2vw;                  /* hangs off the left edge on purpose */
+    top: 59vh;
+    font-size: 23vw;
+    opacity: 0.75;
+}
+
+/* ===== 4. the three links ===== */
+/* The row: 3 equal columns */
+.doors {
+    position: absolute;
+    left: 12vw;
+    right: 6vw;                               /* left + right = stretches between */
+    top: 50vh;                                /* starts halfway down */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);    /* 3 columns, equal width */
+    gap: 3vw;                                 /* space between columns */
+}
+
+/* Each link: pieces stacked top to bottom */
+.door {
+    position: relative;       /* number positions inside THIS link */
+    display: flex;
+    flex-direction: column;   /* stack vertically */
+    gap: 14px;                /* space between icon, label, caption */
+}
+
+/* Big mint number, behind everything */
+.door-num {
+    position: absolute;
+    right: 0;
+    top: -5vh;                /* pokes up above the icon */
+    font-size: 17vw;
+    line-height: 1;
+    letter-spacing: -0.06em;  /* squeeze the digits together */
+    color: #8fe3d6;           /* mint */
+    opacity: 0.7;
+}
+
+/* Lift these above the number */
+.door-icon,
+.door-label,
+.door-caption {
+    position: relative;
+}
+
+/* Icon wrapper: sets the size; both images fill it */
+.door-icon {
+    display: block;
+    width: 9vw;
+}
+
+/* Both images: fill the wrapper, keep proportions */
+.door-icon img {
+    display: block;                   /* removes the tiny gap under images */
+    width: 100%;
+    height: auto;
+    transition: opacity 0.15s ease;   /* quick fade */
+}
+
+/* Pink sits exactly on top of black, invisible until hover */
+.icon-pink {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+/* Hover the LINK → hide black, show pink */
+.door:hover .icon-black {
+    opacity: 0;
+}
+.door:hover .icon-pink {
+    opacity: 1;
+}
+
+/* "fashion" / "music" / "game" */
+.door-label {
+    font-size: clamp(28px, 3.4vw, 48px);   /* min, preferred, max */
+    font-weight: 700;
+    letter-spacing: -0.04em;               /* tight spacing */
+}
+
+/* Small grey line under each label */
+.door-caption {
+    font-size: 15px;
+    color: #555555;
+}
+
+/* ===== 5. bottom strip ===== */
+.bottom-strip {
+    position: absolute;
+    left: 48px;
+    right: 48px;                       /* same side margins as the corners */
+    bottom: 32px;                      /* stuck to the bottom edge */
+    display: flex;                     /* items side by side (a row) */
+    justify-content: space-between;    /* first → far left, last → far right */
+    font-size: 14px;
+    letter-spacing: 3px;               /* spaced-out fine print */
+    color: #555555;
+}
