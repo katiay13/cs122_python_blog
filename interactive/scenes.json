@@ -11,7 +11,7 @@
 
     "entrance_hall": {
         "name": "Entrance Hall",
-        "dialogue": "Where's the guards?",
+        "dialogue": "Where is everyone?",
         "image": "castle/entrance_hall.jpg",
         "hotspots": [
             {"id": "kitchen_door", "type": "exit", "label": "Door to Kitchen", "target": "kitchen",
@@ -27,6 +27,7 @@
     "kitchen": {
         "name": "Kitchen",
         "dialogue": "Smells like something was baking... a long time ago.",
+        "first_sleeper_text": "Weird, it's almost like everyone here is fast asleep...",
         "image": "castle/kitchen.jpg",
         "hotspots": [
             {"id": "pot", "type": "look", "label": "Pot", "text": "The soup's gone cold.",
@@ -62,7 +63,8 @@
             {"id": "book_pile", "type": "look", "label": "Book Pile", "text": "I guess the princess does a lot of reading.",
              "x": 28.81, "y": 74.7, "w": 16.25, "h": 23.99},
             {"id": "mystery_book", "type": "look", "label": "Mysterious Book", "gives": "read_recipe", 
-             "text": "What was she reading...", "done_text": "I already have the recipe instructions.",
+             "text": "So a witch cursed this place... Guess I have to find the ingredients for the recipe's cure.",
+             "done_text": "I already have the recipe instructions.",
              "popup": "castle/recipe.png",
              "x": 47.5, "y": 62.98, "w": 19.31, "h": 9.28}
         ]
@@ -70,7 +72,7 @@
 
     "garden": {
         "name": "Garden",
-        "dialogue": "I guess nature's the only thing surviving without these people.",
+        "dialogue": "Fresh air. Finally, something in this castle that isn't snoring.",
         "image": "castle/garden.jpg",
         "alt_dialogue": {
             "requires": ["whisker", "jewel", "bell"],
@@ -80,6 +82,7 @@
         "hotspots": [
             {"id": "cat", "type": "look", "label": "Cat", "requires": "read_recipe", "gives": "whisker", 
              "not_yet_text": "Even the cat's in REM?", "text": "Sorry kitty...", "done_text": "That would just be mean.",
+             "popup": "castle/whisker.png",
              "x": 22.12, "y": 83.79, "w": 28.88, "h": 14.71},
             {"id": "witch_den", "type": "exit", "label": "Witch's Den", "requires": ["whisker", "jewel", "bell"], "hidden": true, 
              "target": "witch_den", "not_yet_text": "Was that always there?",
@@ -92,14 +95,16 @@
     "princess_room": {
         "name": "Princess' Room",
         "dialogue": "I think her favorite color's pink.",
+        "first_sleeper_text": "Weird, it's almost like everyone here is fast asleep...",
         "image": "castle/princess_room.jpg",
         "hotspots": [
             {"id": "crown", "type": "look", "label": "Crown", "requires": "read_recipe", "gives": "jewel", 
              "not_yet_text": "I'm not a thief, I'm not a thief...", "text": "That'll do...", 
              "done_text": "I said I'm not a thief!",
+             "popup": "castle/jewel.png",
              "x": 64.0, "y": 50.23, "w": 7.81, "h": 9.56},
             {"id": "vanity", "type": "look", "label": "Vanity", "gives": "library_key", 
-             "text": "It's not an invasion of privacy if I'm looking for clues...", "done_text": "Just ribbons left.",
+             "text": "A key? Must be for that locked room.", "done_text": "Just ribbons left.",
              "popup": "castle/key.png",
              "x": 81.19, "y": 38.24, "w": 18.81, "h": 51.36},
             {"id": "princess_room_door", "type": "exit", "label": "Door", "target": "upstairs",
@@ -110,6 +115,7 @@
     "throne_room": {
         "name": "Throne Room",
         "dialogue": "I thought the throne would be bigger...",
+        "first_sleeper_text": "Weird, it's almost like everyone here is fast asleep...",
         "image": "castle/throne_room.jpg",
         "hotspots": [
             {"id": "king", "type": "look", "label": "King", "text": "Not so powerful now, I guess.",
@@ -117,6 +123,7 @@
             {"id": "jester", "type": "look", "label": "Jester", "requires": "read_recipe", 
              "gives": "bell", "not_yet_text": "I wonder how much he gets paid to dress like this.", 
              "text": "Of course, his hat!", "done_text": "I don't need another.",
+             "popup": "castle/bell.png",
              "x": 35.19, "y": 76.01, "w": 33.69, "h": 20.43},
             {"id": "throne_room_door", "type": "exit", "label": "Throne Room Door", "target": "upstairs",
              "x": 80.81, "y": 37.77, "w": 9.19, "h": 37.86}
@@ -126,6 +133,7 @@
     "witch_den": {
         "name": "Witch's Den",
         "dialogue": "I better hurry before the witch gets back!",
+        "sidebar_text": "Add the ingredients in this order: <strong>jewel</strong>, <strong>bell</strong>, <strong>whisker</strong>.",
         "image": "castle/witch_den.jpg",
         "hotspots": [
             {"id": "cauldron_look", "type": "look", "label": "Cauldron", "gives": "found_cauldron", "hide_when_done": true,
@@ -154,7 +162,7 @@
 
     "brew": {
         "name": "Witch's Brew",
-        "dialogue": "I put in all three ingredients, and then...",
+        "dialogue": "Woah!",
         "image": "castle/witch_den_brew.jpg",
         "hotspots": [
             {"id": "continue", "type": "exit", "label": "Continue", "target": "cured_castle",
@@ -164,7 +172,7 @@
 
     "cured_castle": {
         "name": "The Curse Is Broken",
-        "dialogue": "The whole castle started to glow...",
+        "dialogue": "The whole castle started to glow... And the snoring seemed to subside...",
         "image": "castle/cured_castle.jpg",
         "hotspots": [
             {"id": "continue", "type": "exit", "label": "Continue", "target": "ending",
@@ -174,7 +182,7 @@
 
     "ending": {
         "name": "A Royal Thank You",
-        "dialogue": "The king woke up and gave me a medallion and a pot of treasure.",
+        "dialogue": "Good work, traveller! The king woke up and gave you a medallion and a pot of treasure for your hard work.",
         "image": "castle/royal_thanks.jpg",
         "is_ending": true,
         "hotspots": []

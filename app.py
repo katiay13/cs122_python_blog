@@ -2,6 +2,9 @@
 # Load HTML files from templates/
 from flask import Flask, render_template, session, request, redirect, url_for
 
+# Markup marks HTML as safe, so Jinja renders it instead of escaping it
+from markupsafe import Markup
+
 import json
 import os
 
@@ -58,6 +61,27 @@ def has_all(flags, requires):
             return False
     return True
 
+# the three ingredients, in the order the top bar lists them
+INGREDIENTS = ["whisker", "bell", "jewel"]
+
+# builds the top bar sentence from whichever ingredients are still missing
+def ingredient_text(flags):
+    missing = []
+    for item in INGREDIENTS:
+        if item not in flags:
+            missing.append(f"<strong>{item}</strong>")
+
+    if len(missing) == 0:
+        return "You have all of the ingredients."
+    if len(missing) == 1:
+        items = missing[0]                                   # the bell
+    elif len(missing) == 2:
+        items = f"{missing[0]} and {missing[1]}"             # the whisker and bell
+    else:
+        items = ", ".join(missing[:-1]) + ", and " + missing[-1]   # the whisker, bell, and jewel
+
+    return Markup(f"You need to find the {items}.")
+
 # runs when someone visits /mysterious-castle
 # route accepts form submissions
 @app.route("/mysterious-castle", methods=["GET", "POST"])
@@ -74,6 +98,14 @@ def play():
         flags = session.get("flags", [])
         message = None
 
+        # remember every hotspot the player has clicked, so its real label can be shown
+        # (scene id is included because ids like kitchen_door repeat across scenes)
+        used = session.get("used", [])
+        used_key = f"{scene_id}/{clicked_id}"
+        if used_key not in used:
+            used.append(used_key)
+        session["used"] = used
+
         for hotspot in scene["hotspots"]:
             if hotspot["id"] == clicked_id:
                 requires = hotspot.get("requires")
@@ -86,7 +118,7 @@ def play():
                 else:
                     if gives:
                         flags.append(gives)
-                    if hotspot.get("popup"):            # one-time image (recipe, key)
+                    if hotspot.get("popup"):            # one-time image (recipe, key, ingredients)
                         session["popup"] = hotspot["popup"]
                     if hotspot["type"] == "exit":
                         session["scene"] = hotspot["target"]
@@ -112,24 +144,41 @@ def play():
             continue
         visible_hotspots.append(hotspot)
 
-    # pick the default image and line; alt_dialogue overrides them if its requirements are met
+    # a pop-up image shows once, then is removed
+    # (read BEFORE the alt check below, so the alt can wait until the pop-up is closed)
+    popup = session.pop("popup", None)
+
+    # pick the default image and line; alt_dialogue overrides them if the requirements are met
+    # -> but not while a pop-up is showing, so the reveal happens after it's clicked away
     image = scene.get("image")
     default_dialogue = scene["dialogue"]
     alt = scene.get("alt_dialogue")
-    if alt and has_all(flags, alt["requires"]):
+    if alt and has_all(flags, alt["requires"]) and not popup:
         default_dialogue = alt["text"]
         if alt.get("image"):        # only swap the image if the alt has one
             image = alt["image"]
 
-    # a click message (look_text) wins over the default, and is removed after showing once
+    # first room with sleeping people: show the sleeper line once, then remember it
+    # (skipped if a click message is showing, so the line isn't used up unseen)
+    if scene.get("first_sleeper_text") and "saw_sleepers" not in flags and "look_text" not in session:
+        default_dialogue = scene["first_sleeper_text"]
+        flags.append("saw_sleepers")
+        session["flags"] = flags        # save it, or it's lost when this request ends
+
+    # a click message (look_text) overrides the default, and is removed after showing once
     dialogue = session.pop("look_text", default_dialogue)
 
-    # a pop-up image shows once, then is removed
-    popup = session.pop("popup", None)
+    # top bar: ingredients left to find, from reading the recipe until the cauldron is found
+    top_text = None
+    if "read_recipe" in flags and "found_cauldron" not in flags:
+        top_text = ingredient_text(flags)
 
-    return render_template("castle.html", scene=scene, dialogue=dialogue,
+    # hotspots the player has clicked at least once (for ??? labels)
+    used = session.get("used", [])
+
+    return render_template("castle.html", scene=scene, scene_id=scene_id, dialogue=dialogue,
                             image=image, hotspots=visible_hotspots, flags=flags,
-                            popup=popup)
+                            popup=popup, top_text=top_text, used=used)
 
 @app.route("/mysterious-castle/restart")
 def restart():
@@ -137,6 +186,7 @@ def restart():
     session.pop("look_text", None)
     session.pop("flags", None)
     session.pop("popup", None)
+    session.pop("used", None)
     return redirect(url_for("play"))
 
 # NEEDS to stay at BOTTOM of file
