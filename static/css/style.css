@@ -50,3 +50,19 @@
 .album h2 {
     margin-top: 0;
 }
+
+/* two pictures next to each other */
+.album-images {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* individual album pictures */
+.album-images img {
+    width: 45%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+}

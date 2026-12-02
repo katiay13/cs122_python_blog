@@ -4,13 +4,21 @@
 
 <h1>Red Velvet Reviews</h1>
 
+<a href="{{ url_for('music_reviews') }}">Back to Music Reviews</a>
+
 <p>Welcome to my Red Velvet album reviews!</p>
 
 <div class="album-container">
     <div class="review">
         <h2>Happiness / Be Natural</h2>
-	<p>insert album cover pictures</p>
-        <p>Type of Album: Digital Single</p>
+	<div class="album-images"</div>
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rv_happiness.jpeg') }}"
+                 alt="Happiness album cover">
+
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rv_beNatural.jpeg') }}"
+                 alt="Be Natural album cover">
+        </div>
+        <p>Type of Album: Digital Singles</p>
         <p>Release Date: August 4, 2014 / October 13, 2014</p>
         <p>Favorite Song: Be Natural</p>
         <p>Overall Rating: 9/10</p>
@@ -18,33 +26,161 @@
 
     <div class="review">
         <h2>Ice Cream Cake</h2>
-        <p>insert album cover picture</p>
+        <img src="{{ url_for('static', filename='pictures/red_velvet/rv_iceCreamCake.jpeg') }}"
+         alt="Ice Cream Cake album cover"
+         class="album-cover">
+	<p>make double cover with automatic one?</p>
         <p>Type of Album: Mini</p>
         <p>Release Date: March 17, 2015</p>
-        <p>Favorite Song: Somethin Kinda Crazy / Automatic</p>
+        <p>Favorite Song: Somethin Kinda Crazy | Automatic</p>
         <p>Overall Rating: 10/10</p>
     </div>
 
     <div class="review">
-        <h2>Album Title</h2>
+        <h2>The Red</h2>
         <p>insert album cover picture</p>
-        <p>Type of Album: Single/Mini/Full/Repackage/Compilation</p>
-        <p>Release Date: [insert here]</p>
-        <p>Favorite Song: [insert here]</p>
-        <p>Overall Rating: ?/10</p>
+        <p>Type of Album: Full</p>
+        <p>Release Date: September 9, 2015</p>
+        <p>Favorite Song: Day 1 | Campfire | Time Slip</p>
+        <p>Overall Rating: 10/10</p>
     </div>
 
     <div class="review">
-        <h2>Album Title</h2>
+        <h2>The Velvet</h2>
         <p>insert album cover picture</p>
-        <p>Type of Album: Single/Mini/Full/Repackage/Compilation</p>
-        <p>Release Date: [insert here]</p>
-        <p>Favorite Song: [insert here]</p>
-        <p>Overall Rating: ?/10</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: March 17, 2016</p>
+        <p>Favorite Song: Cool Hot Sweet Love | Light Me Up | One of These Nights</p>
+        <p>Overall Rating: 7.5/10</p>
+    </div>
+
+    <div class="review">
+        <h2>Russian Roulette</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: September 7, 2016</p>
+        <p>Favorite Song: Sunny Afternoon | My Dear | Russian Roulette</p>
+        <p>Overall Rating: 8/10</p>
+    </div>
+
+    <div class="review">
+        <h2>Rookie</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: February 1, 2017</p>
+        <p>Favorite Song: Talk To Me | Little Little</p>
+        <p>Overall Rating: 9/10</p>
+    </div>
+
+    <div class="review">
+        <h2>The Red Summer</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: July 9, 2017</p>
+        <p>Favorite Song: Hear the Sea | You Better Know</p>
+        <p>Overall Rating: 7/10</p>
+    </div>
+
+
+    <div class="review">
+        <h2>Perfect Velvet</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Full</p>
+        <p>Release Date: November 17, 2017</p>
+        <p>Favorite Song: About Love | Peek-a-Boo | I Just</p>
+        <p>Overall Rating: 10/10</p>
+    </div>
+
+    <div class="review">
+        <h2>The Perfect Red Velvet</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Repackage</p>
+        <p>Release Date: January 29, 2018</p>
+        <p>Favorite Song: Look | Bad Boy | Kingdom Come</p>
+        <p>Overall Rating: 10/10</p>
+    </div>
+
+    <div class="review">
+        <h2>#Cookie Jar</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Japanese Mini</p>
+        <p>Release Date: July 4, 2018</p>
+        <p>Favorite Song: Aitai-tai | #Cookie Jar</p>
+        <p>Overall Rating: 6.5/10</p>
+    </div>
+
+    <div class="review">
+        <h2>RBB</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: November 30, 2018</p>
+        <p>Favorite Song: Butterflies | So Good | Taste</p>
+        <p>Overall Rating: 10/10</p>
+    </div>
+
+    <div class="review">
+        <h2>ReVe Festival: Finale</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Compilation</p>
+        <p>Release Date: December 23, 2019</p>
+        <p>Favorite Song: Eyes Locked, Hands Locked | LP | Sunny Side Up! | In & Out </p>
+        <p>Overall Rating: 10/10</p>
+    </div>
+
+    <div class="review">
+        <h2>Queendom</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: August 16, 2021</p>
+        <p>Favorite Song: Pushin' N Pullin' | Knock on Wood</p>
+        <p>Overall Rating: 8/10</p>
+    </div>
+
+    <div class="review">
+        <h2>The ReVe Festival 2022 - Feel My Rhythm</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: March 21, 2022</p>
+        <p>Favorite Song: Good, Bad, Ugly | BAMBOLEO | Beg For Me</p>
+        <p>Overall Rating: 10/10</p>
+    </div>
+
+    <div class="review">
+        <h2>The ReVe Festival 2022 - Birthday</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: November 28, 2022</p>
+        <p>Favorite Song: Zoom, BYE BYE</p>
+        <p>Overall Rating: 8/10</p>
+    </div>
+
+    <div class="review">
+        <h2>Chill Kill</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Full</p>
+        <p>Release Date: November 13, 2023</p>
+        <p>Favorite Song: Undrewater | Bulldozer | Iced Coffee</p>
+        <p>Overall Rating: 8/10</p>
+    </div>
+
+    <div class="review">
+        <h2>Cosmic</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: June 24, 2024</p>
+        <p>Favorite Song: Last Drop, Love Arcade, Cosmic</p>
+        <p>Overall Rating: 9.5/10</p>
+    </div>
+
+    <div class="review">
+        <h2>Velvet Summer</h2>
+        <p>insert album cover picture</p>
+        <p>Type of Album: Mini</p>
+        <p>Release Date: August 3, 2026</p>
+        <p>Favorite Song: Orchestra | Surfin' Boy</p>
+        <p>Overall Rating: 8/10</p>
     </div>
 
 </div>
-
-<a href="{{ url_for('music_reviews') }}">Back to Music Reviews</a>
 
 {% endblock %}
