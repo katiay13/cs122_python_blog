@@ -144,6 +144,66 @@ def velvet_summer():
 def enhypen():
     return render_template("enhypen.html")
 
+# runs when 'day_one' link is visited
+@app.route("/day_one")
+def day_one():
+    return render_template("day_one.html")
+
+# runs when 'carnival' link is visited
+@app.route("/carnival")
+def carnival():
+    return render_template("carnival.html")
+
+# runs when 'answer' link is visited
+@app.route("/answer")
+def answer():
+    return render_template("answer.html")
+
+# runs when 'dark_blood' link is visited
+@app.route("/dark_blood")
+def dark_blood():
+    return render_template("dark_blood.html")
+
+# runs when 'orange_blood' link is visited
+@app.route("/orange_blood")
+def orange_blood():
+    return render_template("orange_blood.html")
+
+# runs when 'memorabilia' link is visited
+@app.route("/memorabilia")
+def memorabilia():
+    return render_template("memorabilia.html")
+
+# runs when 'untold' link is visited
+@app.route("/untold")
+def untold():
+    return render_template("untold.html")
+
+# runs when 'daydream' link is visited
+@app.route("/daydream")
+def daydream():
+    return render_template("daydream.html")
+
+# runs when 'desire' link is visited
+@app.route("/desire")
+def desire():
+    return render_template("desire.html")
+
+# runs when 'vanish' link is visited
+@app.route("/vanish")
+def vanish():
+    return render_template("vanish.html")
+
+# runs when 'bliss' link is visited
+@app.route("/bliss")
+def bliss():
+    return render_template("bliss.html")
+
+# runs when 'parallel_world' link is visited
+@app.route("/parallel_world")
+def parallel_world():
+    return render_template("parallel_world.html")
+
 # runs when 'ive' link is visited
 @app.route("/ive")
 def ive():
