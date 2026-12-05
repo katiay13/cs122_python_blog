@@ -82,6 +82,14 @@ def ingredient_text(flags):
 
     return Markup(f"You need to find the {items}.")
 
+# clear all player's game progress
+def reset_game():
+    session.pop("scene", None)
+    session.pop("look_text", None)
+    session.pop("flags", None)
+    session.pop("popup", None)
+    session.pop("used", None)
+
 # runs when someone visits /mysterious-castle
 # route accepts form submissions
 @app.route("/mysterious-castle", methods=["GET", "POST"])
@@ -149,7 +157,7 @@ def play():
     popup = session.pop("popup", None)
 
     # pick the default image and line; alt_dialogue overrides them if the requirements are met
-    # -> but not while a pop-up is showing, so the reveal happens after it's clicked away
+    #        but not while a pop-up is showing, so the reveal happens after it's clicked away
     image = scene.get("image")
     default_dialogue = scene["dialogue"]
     alt = scene.get("alt_dialogue")
@@ -180,14 +188,17 @@ def play():
                             image=image, hotspots=visible_hotspots, flags=flags,
                             popup=popup, top_text=top_text, used=used)
 
+# play again: resets progress & starts over
 @app.route("/mysterious-castle/restart")
 def restart():
-    session.pop("scene", None)
-    session.pop("look_text", None)
-    session.pop("flags", None)
-    session.pop("popup", None)
-    session.pop("used", None)
+    reset_game()
     return redirect(url_for("play"))
+
+# resets progress, leaves game, goes to blog home page
+@app.route("/mysterious-castle/home")
+def leave_castle():
+    reset_game()
+    return redirect(url_for("index"))
 
 # NEEDS to stay at BOTTOM of file
 # Runs when file is started with "python app.py"

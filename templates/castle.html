@@ -2,8 +2,6 @@
 <html>
     <head>
         <title>{{ scene.name }}</title>
-        {# retro font from Google Fonts #}
-        <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
         <style>
             /* page: black background, no scrollbars, game centered */
             body {
@@ -14,7 +12,7 @@
                 align-items: center;
                 justify-content: center;
                 overflow: hidden;
-                font-family: 'VT323', Arial, sans-serif;          /* uses Arial if VT323 can't load */
+                font-family: Arial, sans-serif;
             }
 
             /* vertically stacks scene image and dialogue strip */
@@ -120,7 +118,7 @@
                 max-height: 100%;                                 /* ...but never enlarge small ones */
             }
 
-            /* dialogue strip below the image; text on the left, ending buttons on the right */
+            /* dialogue strip below the image; text on the left, buttons on the right */
             .dialogue {
                 height: 14vh;
                 box-sizing: border-box;                           /* padding stays inside the 14vh */
@@ -135,8 +133,8 @@
                 gap: 2vh;
             }
 
-            /* ending buttons: Play Again + Blog Home */
-            .end-buttons {
+            /* strip buttons: Blog Home on every scene, plus Play Again on the ending */
+            .strip-buttons {
                 display: flex;
                 gap: 1.5vh;
                 flex-shrink: 0;                                   /* don't squish the buttons when the text is long */
@@ -213,17 +211,19 @@
                 {% endif %}
             </div>
 
-            {# dialogue sits below the image, so it never covers the art #}
+            {# dialogue sits below the image, so it never covers the scene #}
             <div class="dialogue">
                 <span>{{ dialogue }}</span>
 
-                {# ending only: buttons in the strip, so they never cover the king's scroll #}
-                {% if scene.is_ending %}
-                    <div class="end-buttons">
+                {# buttons never cover hotspots or king's scroll #}
+                {# outside the form, so clicking them isn't sent as a hotspot #}
+                <div class="strip-buttons">
+                    {% if scene.is_ending %}
                         <a class="btn" href="{{ url_for('restart') }}">Play Again</a>
-                        <a class="btn" href="{{ url_for('index') }}">Blog Home</a>
-                    </div>
-                {% endif %}
+                    {% endif %}
+                    {# resets game, then goes to blog home page #}
+                    <a class="btn" href="{{ url_for('leave_castle') }}">Blog Home</a>
+                </div>
             </div>
         </div>
     </body>
