@@ -11,17 +11,21 @@
 <div class="album-container">
 
     <div class="review">
-        <h2>ELEVEN</h2>
-        <p>insert album cover picture</p>
-        <p>Type of Album: Single</p>
+        <h2><a href="{{ url_for('eleven') }}">ELEVEN</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_eleven.jpeg') }}"
+         alt="ELEVEN album cover"
+	 class="album-cover">
+	<p>Type of Album: Single</p>
         <p>Release Date: December 1, 2021</p>
         <p>Favorite Song: Take It</p>
         <p>Rating: 9/10</p>
     </div>
 
     <div class="review">
-        <h2>LOVE DIVE</h2>
-        <p>insert album cover picture</p>
+        <h2><a href="{{ url_for('love_dive') }}">LOVE DIVE</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_loveDive.jpeg') }}"
+         alt="LOVE DIVE album cover"
+         class="album-cover">
         <p>Type of Album: Single</p>
         <p>Release Date: April 5, 2022</p>
         <p>Favorite Song: LOVE DIVE</p>
@@ -29,8 +33,10 @@
     </div>
 
     <div class="review">
-        <h2>After LIKE</h2>
-        <p>insert album cover picture</p>
+        <h2><a href="{{ url_for('after_like') }}">After LIKE</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_afterLike.jpeg') }}"
+         alt="After LIKE album cover"
+         class="album-cover">
         <p>Type of Album: Single</p>
         <p>Release Date: August 22, 2022</p>
         <p>Favorite Song: After LIKE</p>
@@ -38,44 +44,54 @@
     </div>
 
     <div class="review">
-        <h2>I've IVE</h2>
-        <p>insert album cover picture</p>
+        <h2><a href="{{ url_for('i_ve') }}">I've IVE</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_ive.jpeg') }}"
+         alt="I've IVE album cover"
+         class="album-cover">
         <p>Type of Album: Full</p>
         <p>Release Date: April 10, 2023</p>
-        <p>Favorite Song: Hypnosis | Mine | Lips (double-check!!)</p>
+        <p>Favorite Song: Cherish | Hypnosis | Mine | Heroine</p>
         <p>Rating: 7/10</p>
     </div>
 
     <div class="review">
-        <h2>I'VE MINE</h2>
-        <p>insert album cover picture</p>
+        <h2><a href="{{ url_for('mine') }}">IVE MINE</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_mine.jpeg') }}"
+         alt="I'VE MINE album cover"
+         class="album-cover">
         <p>Type of Album: Mini</p>
         <p>Release Date: October 13, 2023</p>
-        <p>Favorite Song: Either Way | OTT (double-check!!)</p>
+        <p>Favorite Song: Either Way | OTT</p>
         <p>Rating: 8.5/10</p>
     </div>
 
     <div class="review">
-        <h2>IVE SWITCH</h2>
-        <p>insert album cover picture</p>
+        <h2><a href="{{ url_for('switch') }}">IVE SWITCH</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_switch.jpeg') }}"
+         alt="IVE SWITCH album cover"
+         class="album-cover">
         <p>Type of Album: Mini</p>
         <p>Release Date: April 29, 2024</p>
-        <p>Favorite Song: Ice Queen | WOW (double-check!!)</p>
+        <p>Favorite Song: WOW | RESET</p>
         <p>Rating: 8/10</p>
     </div>
 
     <div class="review">
-        <h2>IVE EMPATHY</h2>
-        <p>insert album cover picture</p>
+        <h2><a href="{{ url_for('empathy') }}">IVE EMPATHY</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_empathy.jpeg') }}"
+         alt="IVE EMPATHY album cover"
+         class="album-cover">
         <p>Type of Album: Mini</p>
         <p>Release Date: February 3, 2025</p>
-        <p>Favorite Song: TKO | FLU</p>
+        <p>Favorite Song: FLU | TKO</p>
         <p>Rating: 8.5/10</p>
     </div>
 
     <div class="review">
-        <h2>IVE SECRET</h2>
-        <p>insert album cover picture</p>
+        <h2><a href="{{ url_for('secret') }}">IVE SECRET</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_secret.jpeg') }}"
+         alt="IVE SECRET album cover"
+         class="album-cover">
         <p>Type of Album: Mini</p>
         <p>Release Date: August 25, 2025</p>
         <p>Favorite Song: ♥ Beats | Midnight Kiss</p>
@@ -83,17 +99,21 @@
     </div>
 
     <div class="review">
-        <h2>REVIVE+</h2>
-        <p>insert album cover picture</p>
+        <h2><a href="{{ url_for('revive') }}">REVIVE+</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_revive.jpeg') }}"
+         alt="REVIVE+ album cover"
+         class="album-cover">
         <p>Type of Album: Full</p>
         <p>Release Date: February 23, 2026</p>
-        <p>Favorite Song: In Your Heart | HOT COFFEE | Hush (double-check!!)</p>
+        <p>Favorite Song: In Your Heart | Stuck In Your Head | Hush</p>
         <p>Rating: 8/10</p>
     </div>
 
     <div class="review">
-        <h2>Looks Can Kill</h2>
-        <p>insert album cover picture</p>
+        <h2><a href="{{ url_for('looks_can_kill') }}">Looks Can Kill</a></h2>
+        <img src="{{ url_for('static', filename='pictures/ive/ive_looksCanKill.jpeg') }}"
+         alt="Looks Can Kill album cover"
+         class="album-cover">
         <p>Type of Album: Mini</p>
         <p>Release Date: October 26, 2026</p>
         <p>Favorite Song: CRUMBS | SNAKESKIN | Looks Can Kill</p>

@@ -49,6 +49,96 @@ def music_reviews():
 def red_velvet():
     return render_template("red_velvet.html")
 
+# runs when 'happiness_beNatural' link is visited
+@app.route('/happiness_beNatural')
+def happiness_beNatural():
+    return render_template('happiness_beNatural.html')
+
+# runs when 'ice_cream_cake' link is visited
+@app.route('/ice_cream_cake')
+def ice_cream_cake():
+    return render_template('ice_cream_cake.html')
+
+# runs when 'the_red' link is visited
+@app.route('/the_red')
+def the_red():
+    return render_template('the_red.html')
+
+# runs when 'the_velvet' link is visited
+@app.route('/the_velvet')
+def the_velvet():
+    return render_template('the_velvet.html')
+
+# runs when 'russian_roulette' link is visited
+@app.route('/russian_roulette')
+def russian_roulette():
+    return render_template('russian_roulette.html')
+
+# runs when 'rookie' link is visited
+@app.route('/rookie')
+def rookie():
+    return render_template('rookie.html')
+
+# runs when 'the_red_summer' link is visited
+@app.route('/the_red_summer')
+def the_red_summer():
+    return render_template('the_red_summer.html')
+
+# runs when 'perfect_velvet' link is visited
+@app.route('/perfect_velvet')
+def perfect_velvet():
+    return render_template('perfect_velvet.html')
+
+# runs when 'the_perfect_red_velvet' link is visited
+@app.route('/the_perfect_red_velvet')
+def the_perfect_red_velvet():
+    return render_template('the_perfect_red_velvet.html')
+
+# runs when 'cookie_jar' link is visited
+@app.route('/cookie_jar')
+def cookie_jar():
+    return render_template('cookie_jar.html')
+
+# runs when 'rbb' link is visited
+@app.route('/rbb')
+def rbb():
+    return render_template('rbb.html')
+
+# runs when 'finale' link is visited
+@app.route('/finale')
+def finale():
+    return render_template('finale.html')
+
+# runs when 'queendom' link is visited
+@app.route('/queendom')
+def queendom():
+    return render_template('queendom.html')
+
+# runs when 'feel_my_rhythm' link is visited
+@app.route('/feel_my_rhythm')
+def feel_my_rhythm():
+    return render_template('feel_my_rhythm.html')
+
+# runs when 'birthday' link is visited
+@app.route('/birthday')
+def birthday():
+    return render_template('birthday.html')
+
+# runs when 'chill_kill' link is visited
+@app.route('/chill_kill')
+def chill_kill():
+    return render_template('chill_kill.html')
+
+# runs when 'cosmic' link is visited
+@app.route('/cosmic')
+def cosmic():
+    return render_template('cosmic.html')
+
+# runs when 'velvet_summer' link is visited
+@app.route('/velvet_summer')
+def velvet_summer():
+    return render_template('velvet_summer.html')
+
 # runs when 'enhypen' link is visited
 @app.route("/enhypen")
 def enhypen():
@@ -58,6 +148,56 @@ def enhypen():
 @app.route("/ive")
 def ive():
     return render_template("ive.html")
+
+# runs when 'eleven' link is visited
+@app.route('/eleven')
+def eleven():
+    return render_template('eleven.html')
+
+# runs when 'love_dive' link is visited
+@app.route('/love_dive')
+def love_dive():
+    return render_template('love_dive.html')
+
+# runs when 'after_like' link is visited
+@app.route('/after_like')
+def after_like():
+    return render_template('after_like.html')
+
+# runs when 'i_ve' link is visited
+@app.route('/i_ve')
+def i_ve():
+    return render_template('i_ve.html')
+
+# runs when 'mine' link is visited
+@app.route('/mine')
+def mine():
+    return render_template('mine.html')
+
+# runs when 'switch' link is visited
+@app.route('/switch')
+def switch():
+    return render_template('switch.html')
+
+# runs when 'empathy' link is visited
+@app.route('/empathy')
+def empathy():
+    return render_template('empathy.html')
+
+# runs when 'secret' link is visited
+@app.route('/secret')
+def secret():
+    return render_template('secret.html')
+
+# runs when 'revive' link is visited
+@app.route('/revive')
+def revive():
+    return render_template('revive.html')
+
+# runs when 'looks_can_kill' link is visited
+@app.route('/looks_can_kill')
+def looks_can_kill():
+    return render_template('looks_can_kill.html')
 
 # runs when 'fashion reviews' tab is visited
 @app.route("/fashion-reviews")
