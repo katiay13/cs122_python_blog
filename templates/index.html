@@ -1,8 +1,45 @@
-{# Use from base.html (head, nav, footer) #}
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Pythonistas</title>
 
-{# Will replace empty content block in base.html #}
-{% block content %}
-    <h1>The Pythonistas</h1>
-    <p>Welcome to our website!</p>
-{% endblock %}
+    <!-- load homepage style -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+
+</head>
+<body>
+
+<!-- home box -->
+<div class="home">
+
+    <!-- top corners -->
+    <div class="corner corner-left">the pythonistas</div>
+    <a href="{{ url_for('developers') }}" class="corner corner-right">about us →</a>
+
+    <!-- big text -->
+    <h1 class="hello">hello</h1>
+    <div class="welcome">welcome</div>
+
+    <!-- pink asterisks -->
+    <div class="asterisk asterisk-1">*</div>
+    <div class="asterisk asterisk-2">*</div>
+
+    <!-- three links -->
+    <nav class="links">
+        <a href="{{ url_for('fashion_reviews') }}" class="link">
+            <span class="link-label">fashion</span>
+        </a>
+        <a href="{{ url_for('music_reviews') }}" class="link">
+            <span class="link-label">music</span>
+        </a>
+        <a href="{{ url_for('play') }}" class="link">
+            <span class="link-label">game</span>
+        </a>
+    </nav>
+
+</div>
+
+</body>
+</html>

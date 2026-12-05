@@ -1,0 +1,94 @@
+/* home.css styles for the homepage */
+
+/* the home box */
+.home {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: #ffffff;
+    color: #111111;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* links: black, pink on hover */
+.home a {
+    color: #111111;
+    text-decoration: none;
+}
+.home a:hover {
+    color: #e8338f;
+}
+
+/* for both corners */
+.corner {
+    position: absolute;
+    top: 40px;
+    font-size: 18px;
+    font-weight: 700;
+}
+.corner-left {
+    left: 48px;
+}
+.corner-right {
+    right: 48px;
+}
+
+/* big text */
+.hello {
+    position: absolute;
+    left: 3vw;
+    top: 12vh;
+    margin: 0;
+    font-size: 18vw;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1;
+}
+
+/* pink "welcome" on top of "hello" */
+.welcome {
+    position: absolute;
+    left: 40vw;
+    top: 21vh;
+    font-size: 7.5vw;
+    color: #e8338f;
+    transform: rotate(-8deg);
+}
+
+/* asterisks */
+.asterisk {
+    position: absolute;
+    font-weight: 900;
+    line-height: 1;
+    color: #e8338f;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+}
+/* asterisk position */
+.asterisk-1 {
+    left: 76vw;
+    top: 9vh;
+    font-size: 28vw;
+    opacity: 0.85;
+}
+.asterisk-2 {
+    left: -2vw;
+    top: 59vh;
+    font-size: 23vw;
+    opacity: 0.75;
+}
+
+.links {
+    position: absolute;
+    left: 12vw;
+    right: 6vw;
+    top: 50vh;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3vw;
+}
+.link-label {
+    font-size: clamp(28px, 3.4vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+}
