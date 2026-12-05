@@ -4,21 +4,68 @@
 <!-- creates subheading for the website to change instead of staying as "The Pythonistas"  -->
 {% block title %}Developers - The Pythonistas{% endblock %}
 
-{% block content %} <h1>Developers</h1>
+<!-- this page's own stylesheet -->
+ {% block extra_css %}
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/developers.css') }}">
+ {% endblock %}
+
+{% block content %} 
+<div class="developers-page">
 
 
-<!-- text appearing on website -->
+<h1>Developers</h1>
+<p class="intro">
+    We are The Pythonistas! A team of three students that built this
+    site for our CS 122: Advanced Python Programming class.
+</p>
 
-<!-- i just did alphabetical order, we can change it if you guys want to! -->
+
+<!-- just did alphabetical order -->
+ <!-- Information about us and our pages -->
+
+<div class="dev-card">
+    <img src="{{ url_for('static', filename='images/kathryna.jpg') }}" alt="Kathryna Malixi" class="dev-photo">
+    <div class="dev-info">
 
 <h2>Kathryna Malixi</h2>
+<p class="role">Built: Fashion Reviews Page</p>
 <p>Meet Kathryna! She's 1/3 of The Pythonistas!</p>
+</div>
+</div>
 
+
+<div class="dev-card">
+    <img src="{{ url_for('static', filename='images/jasleen.jpg') }}" alt="Jasleen Sidhu" class="dev-photo">
+    <div class="dev-info">
 <h2>Jasleen Sidhu</h2>
+<p class="role">Built: Music Reviews Page</p>
 <p>Meet Jasleen! She's 1/3 of The Pythonistas!</p>
+</div>
+</div>
+
+
+<div class="dev-card">
+    <img src="{{ url_for('static', filename='images/katia.jpg') }}" alt="Katia Yarkov" class="dev-photo">
+    <div class="dev-info">
 
 <h2>Katia Yarkov</h2>
+<p class="role">Built: Interactive Mysterious Castle Game</p>
 <p>Meet Katia! She's 1/3 of The Pythonistas!</p>
+</div>
+</div>
+
+
+<h2 class="section-title">What We Used</h2>
+<ul class="tech-list">
+    <li>Flask (routing, sessions, and web server)</li>
+    <li>Jinja2 (page templates)</li>
+    <li>JSON (story data for the castle game)</li>
+    <li>SQLAlchemy and SQLite (database set up for future features)</li>
+    <li>HTML and CSS (page structure and styling)</li>
+    <li>Git and GitHub (teamwork and version control)</li>
+</ul>
+
+</div>
 
 <!-- ending block -->
 {% endblock %}
