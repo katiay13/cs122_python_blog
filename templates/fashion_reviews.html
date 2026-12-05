@@ -5,14 +5,26 @@
 {% block title %}Fashion Reviews{% endblock %}
 
 
+{# Load fonts and this page's own stylesheet #}
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/fashion.css') }}">
+{% endblock %}
+
 {% block content %}
+<div class="fashion-page">
+
 <h1>Fashion Reviews</h1>
 
-<p>My take on fashion pieces, styles, and trends throughout the years!</p>
+<p class="intro">My take on fashion pieces, styles, and trends throughout the years!</p>
+<p class="hint">&#9825; click a title below to open it &#9825;</p>
+
 
 
 {# Section 1: fashion trends #}
-<h2>* Fashion Trend Reviews *</h2>
+<details class="fashion-section">
+<summary>Fashion Trend Reviews</summary>
+
 
 <div class="review">
     <h3>Y2K Low-Rise Jeans</h3>
@@ -77,10 +89,13 @@
     <p>Rating: 5/5</p>
 </div>
 
+</details>
+
 
 
 {# Section 2: individual pieces #}
-<h2>* Individual Pieces Reviews *</h2>
+<details class="fashion-section">
+<summary>Individual Pieces Reviews</summary>
 
 <div class="review">
     <h3>Skinny Jeans</h3>
@@ -129,10 +144,12 @@
     </p>
     <p>Rating: 4/5</p>
 </div>
+</details>
 
 
 {# Section 3: favorites #}
-<h2>* My Favorites *</h2>
+<details class="fashion-section">
+<summary>My Favorites</summary>
 
 <div class="favorite">
     <h3>Streetwear Style</h3>
@@ -174,6 +191,8 @@
     </p>
 </div>
 
+</details>
 
+</div>
 
 {% endblock %}
