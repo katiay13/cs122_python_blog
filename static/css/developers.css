@@ -1,0 +1,116 @@
+/* Developers page stylesheet */
+
+.developers-page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* page heading and intro */
+.developers-page h1 {
+    text-align: center;
+    margin-bottom: 8px;
+    line-height: 1.5;
+
+}
+
+.developers-page .intro {
+    text-align: center;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+
+/* one card per team member */
+/* photo on the left and text on the right */
+.developers-page .dev-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: #fff8e7;
+    border: 1px solid #eadfc4;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    text-align: left;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+
+/* round, cropped avatar */
+.developers-page .dev-photo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;           /* crop imageto fill the circle without squishing */
+    flex-shrink: 0;                /* keeps circle from shrinking next to long text */
+    border: 3px solid #eadfc4;
+    background: #ffffff;
+}
+
+.developers-page .dev-info h2 {
+    margin: 0 0 4px 0;
+}
+
+.developers-page .role {
+    font-style: italic;
+    margin: 0 0 10px 0;
+
+}
+
+
+.developers-page .dev-info p {
+    line-height: 1.5;
+}
+
+/* "What We Used" section */
+.developers-page .section-title {
+    text-align: center;
+    margin-top: 36px;
+}
+
+
+.developers-page .tech-list {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    text-align: left;
+    line-height: 1.8;
+
+}
+
+/* nav links as cream pill buttons */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;         /* buttons wrap onto second row on small screens */
+    gap: 10px;
+    padding: 14px 10px;
+}
+
+
+nav a {
+    display: inline-block;
+    background: #fff8e7;
+    color: #5c4a2a;            /* warm brown text that reads well on cream */
+    border: 1px solid #eadfc4;
+    border-radius: 999px;      /* fully rounded ends = pill shape */
+    padding: 8px 18px;
+    text-decoration: none;     /* removes the default underline */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    transition: background 0.2s;
+
+}
+
+nav a:hover {
+    background: #f5e9cc;      /* slightly darker cream when you hover */
+}
+
+/* narrow screens (phones), stack avatar above text */
+@media (max-width: 600px) {
+    .developers-page .dev-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
