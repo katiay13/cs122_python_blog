@@ -2,14 +2,229 @@
 <html>
     <head>
         <title>{{ scene.name }}</title>
+        <style>
+            /* page: black background, no scrollbars, game centered */
+            body {
+                margin: 0;
+                background: black;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                font-family: Arial, sans-serif;
+            }
+
+            /* vertically stacks scene image and dialogue strip */
+            .game {
+                width: min(100vw, calc(86vh * 1600 / 1067));     /* 86vh for the image + 14vh for the dialogue = 100vh */
+            }
+
+            /* the frame the image and hotspots are layered inside of */
+            .scene {
+                position: relative;                               /* children with position:absolute are placed relative to this */
+                width: 100%;                                      /* same width as .game */
+                aspect-ratio: 1600 / 1067;                        /* always the same shape as the images */
+            }
+
+            /* scene image fills the frame exactly */
+            .scene > img {
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+
+            /* top bar: ingredients left to find, or the den's order instruction */
+            .top-bar {
+                position: absolute;
+                top: 3%;
+                left: 50%;
+                transform: translateX(-50%);                      /* centers it horizontally */
+                max-width: 80%;
+                padding: 1vh 2.5vh;
+                background: rgba(0, 0, 0, 0.7);
+                color: white;
+                font-size: 2.8vh;
+                text-align: center;
+                border-radius: 8px;
+                pointer-events: none;                             /* never blocks hotspots underneath */
+                z-index: 1;                                       /* above the image, below pop-ups */
+            }
+
+            /* ingredient sidebar panel on the right edge (witch's den) */
+            .sidebar {
+                position: absolute;
+                left: 85%;
+                top: 12%;
+                width: 13%;
+                height: 68%;
+                background: rgba(0, 0, 0, 0.7);
+                /*border: 2px solid #225c23;*/
+                border-radius: 10px;
+                box-sizing: border-box;
+                pointer-events: none;                             /* clicks go to the icon buttons, not the panel */
+            }
+
+            /* positioned hotspots: invisible, hand cursor on hover */
+            .hotspot {
+                position: absolute;
+                background: transparent;
+                border: none;
+                padding: 0;
+                cursor: pointer;
+                z-index: 1;                                       /* sits above the sidebar panel */
+            }
+
+            /* ingredient icons fill their button without stretching */
+            .hotspot img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                display: block;
+            }
+
+            /* debug mode: make hotspots visible while lining them up */
+            .scene.debug .hotspot {
+                background: rgba(255, 0, 0, 0.35);
+                outline: 2px solid red;
+            }
+
+            /* hotspots that don't have x/y/w/h yet show as a normal button row */
+            .fallback {
+                position: absolute;
+                bottom: 4%;
+                left: 0;
+                width: 100%;
+                text-align: center;
+            }
+            .fallback button {
+                font-family: inherit;
+                font-size: 2.4vh;
+            }
+
+            /* pop-up overlay (recipe, key, ingredients): covers the scene, click anywhere to close */
+            .popup {
+                position: absolute;
+                inset: 0;                                         /* top/right/bottom/left all 0 = cover the whole scene */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 2;                                       /* above hotspots, so nothing behind it is clickable */
+                cursor: pointer;
+            }
+            .popup img {
+                max-width: 100%;                                  /* shrink big images to fit... */
+                max-height: 100%;                                 /* ...but never enlarge small ones */
+            }
+
+            /* dialogue strip below the image; text on the left, buttons on the right */
+            .dialogue {
+                height: 14vh;
+                box-sizing: border-box;                           /* padding stays inside the 14vh */
+                padding: 1.5vh 2.5%;
+                background: #111;
+                color: white;
+                font-size: 3.2vh;
+                border-top: 1px solid #333;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 2vh;
+            }
+
+            /* strip buttons: Blog Home on every scene, plus Play Again on the ending */
+            .strip-buttons {
+                display: flex;
+                gap: 1.5vh;
+                flex-shrink: 0;                                   /* don't squish the buttons when the text is long */
+            }
+            .btn {
+                font-family: inherit;
+                font-size: 2.8vh;
+                color: white;
+                text-decoration: none;
+                padding: 0.8vh 2vh;
+                background: rgba(10, 20, 8, 0.9);
+                border-radius: 8px;
+                transition: background 0.2s, color 0.2s;
+            }
+            .btn:hover {
+                background: #dde1dc;
+                color: #111;
+            }
+        </style>
     </head>
     <body>
-        <h1>{{ scene.name }}</h1>
-            <form method="post">    {# clicking on button sends a POST to the URL the page is on #}
-                {% for hotspot in scene.hotspots %}
-                    <button name="hotspot" value="{{ hotspot.id }}">{{ hotspot.label }}</button>
-                {% endfor %}
-            </form>
-        <div class="dialogue">{{ scene.dialogue }}</div>
+        <div class="game">
+            <div class="scene">
+                {% if image %}
+                    <img src="{{ url_for('static', filename=image) }}" alt="{{ scene.name }}">
+                {% endif %}
+
+                {# true when at least one ingredient icon is visible (witch's den, after finding the cauldron) #}
+                {% set has_icons = hotspots | selectattr('icon', 'defined') | list %}
+
+                {# top bar: the den's order instruction while the sidebar shows, otherwise ingredients left to find #}
+                {% if has_icons and scene.sidebar_text %}
+                    <div class="top-bar">{{ scene.sidebar_text | safe }}</div>
+                {% elif top_text %}
+                    <div class="top-bar">{{ top_text }}</div>
+                {% endif %}
+
+                {# sidebar panel: shows whenever at least one ingredient icon is visible #}
+                {% if has_icons %}
+                    <div class="sidebar"></div>
+                {% endif %}
+
+                <form method="post">    {# clicking on button sends a POST to the URL the page is on #}
+                    {# hotspots WITH coordinates: placed on the image #}
+                    {% for hotspot in hotspots %}
+                        {% if hotspot.x is defined %}
+                            {# real label once the player has clicked it, ??? until then #}
+                            {% set label = hotspot.label if (scene_id ~ '/' ~ hotspot.id) in used else '???' %}
+                            <button class="hotspot" name="hotspot" value="{{ hotspot.id }}" title="{{ label }}"
+                                style="left: {{ hotspot.x }}%; top: {{ hotspot.y }}%; width: {{ hotspot.w }}%; height: {{ hotspot.h }}%;">
+                                {% if hotspot.icon %}
+                                    <img src="{{ url_for('static', filename=hotspot.icon) }}" alt="{{ hotspot.label }}">
+                                {% endif %}
+                            </button>
+                        {% endif %}
+                    {% endfor %}
+
+                    {# hotspots WITHOUT coordinates yet: shown as normal buttons #}
+                    <div class="fallback">
+                        {% for hotspot in hotspots %}
+                            {% if hotspot.x is not defined %}
+                                {% set label = hotspot.label if (scene_id ~ '/' ~ hotspot.id) in used else '???' %}
+                                <button name="hotspot" value="{{ hotspot.id }}">{{ label }}</button>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </form>
+
+                {# pop-up: a link back to the game, so clicking anywhere closes it #}
+                {% if popup %}
+                    <a class="popup" href="{{ url_for('play') }}">
+                        <img src="{{ url_for('static', filename=popup) }}" alt="">
+                    </a>
+                {% endif %}
+            </div>
+
+            {# dialogue sits below the image, so it never covers the scene #}
+            <div class="dialogue">
+                <span>{{ dialogue }}</span>
+
+                {# buttons never cover hotspots or king's scroll #}
+                {# outside the form, so clicking them isn't sent as a hotspot #}
+                <div class="strip-buttons">
+                    {% if scene.is_ending %}
+                        <a class="btn" href="{{ url_for('restart') }}">Play Again</a>
+                    {% endif %}
+                    {# resets game, then goes to blog home page #}
+                    <a class="btn" href="{{ url_for('leave_castle') }}">Blog Home</a>
+                </div>
+            </div>
+        </div>
     </body>
 </html>
