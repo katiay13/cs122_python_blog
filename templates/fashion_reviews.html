@@ -4,47 +4,195 @@
 {# Set browser tab title #}
 {% block title %}Fashion Reviews{% endblock %}
 
+
+{# Load fonts and this page's own stylesheet #}
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/fashion.css') }}">
+{% endblock %}
+
 {% block content %}
+<div class="fashion-page">
+
 <h1>Fashion Reviews</h1>
 
-<p>My take on fashion pieces, styles, and trends throughout the years!</p>
+<p class="intro">My take on fashion pieces, styles, and trends throughout the years!</p>
+<p class="hint">&#9825; click a title below to open it &#9825;</p>
+
+
 
 {# Section 1: fashion trends #}
-<h2>* Fashion Trend Reviews *</h2>
+<details class="fashion-section">
+<summary>Fashion Trend Reviews</summary>
+
 
 <div class="review">
-    <h3>Trend Name</h3>
-    <p>Era/Season: e.g. Y2K, Fall 2026</p>
+    <h3>Y2K Low-Rise Jeans</h3>
+    <img src="{{ url_for('static', filename='images/y2k-jeans.jpg') }}" alt="Y2K low-rise jeans" width="250">
+    <p>Era/Season: Y2K</p>
     <p>
-        Thoughts on trends will go here
+        These types of jeans are super cute. There are many different variations
+        of the Y2K Low-Rise Jeans like bootcut, flare, baggy/loose, patterned, or
+        straight leg fit. Jeans can come in different washes and you are able to 
+        pair them with a lot of pieces. Y2K is still trending in the 2020s.
     </p>
-    <p>Personal Verdict: Love it / Like it / It depends / Don't like it</p>
-    <p>Rating: ?/5</p>
+    <p>Personal Verdict: Love it</p>
+    <p>Rating: 5/5</p>
 </div>
+
+
+<div class="review">
+    <h3>Ballet Sneakers</h3>
+    <img src="{{ url_for('static', filename='images/ballet-sneakers.jpg') }}" alt="Ballet sneakers" width="250">
+    <p>Era/Season: Fall 2026</p>
+    <p>
+        This trend of ballet sneakers is a girly take on regular, everyday sneakers.
+        I personally have a mix of fashion styles and don't wear super girly pieces 
+        too much; however, I can definitely see why people like it so much. Ballet 
+        sneakers are a fun way to jazz up any outfit and make it look
+        adorable!
+    </p>
+    <p>Personal Verdict: Like it</p>
+    <p>Rating: 4/5</p>
+</div>
+
+
+<div class="review">
+    <h3>Mixing Bold Colors</h3>
+    <img src="{{ url_for('static', filename='images/bold-colors.jpg') }}" alt="Outfit mixing bold colors" width="250">
+    <p>Era/Season: 1910s-2000s</p>
+    <p>
+        The idea of mixing bold/contrasting colors is very cool to me. However, I 
+        think the execution of the outfit really depends on the type of clothing, 
+        the colors, and the look that is intended. Putting different colored pieces
+        together that one wouldn't normally put together is a great way to express 
+        playfulness and maximalism. 
+    </p>
+    <p>Personal Verdict: It depends</p>
+    <p>Rating: 3/5</p>
+</div>
+
+
+<div class="review">
+    <h3>Boyish Clothing for Women</h3>
+    <img src="{{ url_for('static', filename='images/boyish-clothing.jpg') }}" alt="Boyish clothing style" width="250">
+    <p>Era/Season: 1900s and 2000s</p>
+    <p>
+        This trend became a mainstream fashion trend starting in the
+        1910s and 1920s, but currently it is still a trend.
+        Oversized clothing for women, streetwear, tomboy chic, and boxy tops
+        are some of the different ways that this gender fluid fashion style
+        has come to life. I personally love this style because I love the
+        streetwear style and baggy clothing!
+    </p>
+    <p>Personal Verdict: Love it</p>
+    <p>Rating: 5/5</p>
+</div>
+
+</details>
+
 
 
 {# Section 2: individual pieces #}
-<h2>* Individual Pieces Reviews *</h2>
+<details class="fashion-section">
+<summary>Individual Pieces Reviews</summary>
 
 <div class="review">
-    <h3>Item Name</h3>
-    <p>Brand: Brand Name</p>
-    <p>Category: Shoes</p>
+    <h3>Skinny Jeans</h3>
+    <img src="{{ url_for('static', filename='images/skinny-jeans.jpg') }}" alt="Levi's skinny jeans" width="250">
+    <p>Brand: Levi's</p>
+    <p>Category: Bottoms</p>
     <p>
-        Reviews of the pieces go here (fit, quality, price, look of it)
+        The fit of skinny jeans feels very tight and it's almost like a jean
+        version of leggings. The quality of Levi's jeans is great, but that
+        also makes the price a little more expensive compared to other
+        brands. In general, the jeans themselves can feel suffocating and uncomfortable at times
+        because of the tight fit. That is why I don't like skinny jeans. 
     </p>
-    <p>Rating: ?/5</p>
+    <p>Rating: 1/5</p>
 </div>
 
 
+<div class="review">
+    <h3>Tiny Bags</h3>
+    <img src="{{ url_for('static', filename='images/jaquemus-bag.jpg') }}" alt="Jacquemus tiny bag" width="250">
+    <p>Brand: Jacquemus</p>
+    <p>Category: Bags</p>
+    <p>
+        These miniature bags do not fit a lot of items. The brand, Jacquemus, 
+        in particular has become very popular for their tiny bag called Le Chiquito.
+        Honestly, I think the bag is very cute and reminds me of when I played with dolls
+        and their bags were very tiny too. But, for functionality, it is definitely
+        not the best bag because it barely fits anything. Jacquemus is a luxury fashion 
+        brand, so even a tiny bag is expensive. 
+    </p>
+    <p>Rating: 2/5</p>
+</div>
+
+
+<div class="review">
+    <h3>High-Top Wedge Sneakers</h3>
+    <img src="{{ url_for('static', filename='images/isabel-marant-shoes.jpg') }}" alt="Isabel Marant wedge sneakers" width="250">
+    <p>Brand: Isabel Marant</p>
+    <p>Category: Shoes</p>
+    <p>
+        Sneakers that are actually wedge heels is such an interesting concept to me.
+        The look is a more streetwear style, but it's actually heels disguised as sneakers.
+        The Isabel Marant Wedge Sneakers have become very trendy recently. Although, they 
+        are expensive and not super practical since they are not sneakers but actually heels. 
+        I personally really like the look of them and the different colors they come in!
+    </p>
+    <p>Rating: 4/5</p>
+</div>
+</details>
+
+
 {# Section 3: favorites #}
-<h2>* My favorites *</h2>
+<details class="fashion-section">
+<summary>My Favorites</summary>
 
 <div class="favorite">
-    <h3>Favorite Pieces or Styles</h3>
+    <h3>Streetwear Style</h3>
+    <img src="{{ url_for('static', filename='images/streetwear.jpg') }}" alt="Streetwear style" width="250">
     <p>
-        Explanations of my favorites goes here
+        I have always loved the streetwear style! I have done Hip-Hop 
+        dancing since I was young, so I have always worn baggier clothes
+        since baggy clothes are kind of a staple clothing for dancing. I wear
+        a lot of hats, oversized jeans and tops, sneakers, and Y2K style streetwear
+        clothing. This is definitely my favorite fashion style!
     </p>
+</div>
+
+
+<div class="favorite">
+    <h3>Y2K Sunglasses</h3>
+    <img src="{{ url_for('static', filename='images/y2k-sunglasses.jpg') }}" alt="Y2K sunglasses" width="250">
+    <p>
+        In my opinion, sunglasses elevate outfits by making them look way cooler!
+        I own different sunglasses like chrome ones, sporty ones, and slim rectangular
+        ones. When making an outfit, I tend to reach for my sunglasses because they 
+        are one of my favorite accessories to add to any outfit! I really like that there
+        are different ways to wear sunglasses like on the face, head, or hanging from your
+        clothing!
+    </p>
+</div>
+
+
+<div class="favorite">
+    <h3>Sweatsuit Sets</h3>
+    <img src="{{ url_for('static', filename='images/sweatsuit-set.jpg') }}" alt="Matching sweatsuit set" width="250">
+    <p>
+        These matching sets are one of my favorites because they are comfy
+        and fashionable. You can wear them to the airport, to class, or just
+        lounging at home. I love that it's a whole outfit already and you can
+        choose to add pops of color to the matching set, or keep
+        the outfit color coordinated. I love dressing up, but I also
+        appreciate comfy, cozy clothing too!
+    </p>
+</div>
+
+</details>
+
 </div>
 
 {% endblock %}
