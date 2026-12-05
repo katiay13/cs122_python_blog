@@ -2,6 +2,9 @@
 # Load HTML files from templates/
 from flask import Flask, render_template, session, request, redirect, url_for
 
+# Markup marks HTML as safe, so Jinja renders it instead of escaping it
+from markupsafe import Markup
+
 import json
 import os
 
@@ -61,6 +64,45 @@ def ive():
 def fashion_reviews():
     return render_template("fashion_reviews.html")
 
+# decides if player has everything the hotspot requires
+def has_all(flags, requires):
+    if requires is None:        # no requirement
+        return True             # always allowed
+    if isinstance(requires, str):  # if req is str, wrap in list 
+        requires = [requires]
+    for flag in requires:       # for every required flag
+        if flag not in flags:   # check if a requirement is missing
+            return False
+    return True
+
+# the three ingredients, in the order the top bar lists them
+INGREDIENTS = ["whisker", "bell", "jewel"]
+
+# builds the top bar sentence from whichever ingredients are still missing
+def ingredient_text(flags):
+    missing = []
+    for item in INGREDIENTS:
+        if item not in flags:
+            missing.append(f"<strong>{item}</strong>")
+
+    if len(missing) == 0:
+        return "You have all of the ingredients."
+    if len(missing) == 1:
+        items = missing[0]                                   # the bell
+    elif len(missing) == 2:
+        items = f"{missing[0]} and {missing[1]}"             # the whisker and bell
+    else:
+        items = ", ".join(missing[:-1]) + ", and " + missing[-1]   # the whisker, bell, and jewel
+
+    return Markup(f"You need to find the {items}.")
+
+# clear all player's game progress
+def reset_game():
+    session.pop("scene", None)
+    session.pop("look_text", None)
+    session.pop("flags", None)
+    session.pop("popup", None)
+    session.pop("used", None)
 
 # runs when someone visits /mysterious-castle
 # route accepts form submissions
@@ -72,15 +114,105 @@ def play():
         scenes = json.load(f)   # store json text as python dict
     scene = scenes[scene_id]    # grabs scene's data (name, dialogue, hotspots)
 
-    if request.method == "POST":                    # did player click something
-        clicked_id = request.form.get("hotspot")    # reads which button was clicked
-        for hotspot in scene["hotspots"]:           # look through this room's hotspots
-            if hotspot["id"] == clicked_id and hotspot["type"] == "exit":   # check if hotspot is exit
-                session["scene"] = hotspot["target"]    # move to new room
-        return redirect(url_for("play"))            # send browser back to /mysterious-castle with new room loaded
+    # POST: a button was clicked -> update the game state, then redirect
+    if request.method == "POST":
+        clicked_id = request.form.get("hotspot")
+        flags = session.get("flags", [])
+        message = None
 
-    return render_template("castle.html", scene=scene)
+        # remember every hotspot the player has clicked, so its real label can be shown
+        # (scene id is included because ids like kitchen_door repeat across scenes)
+        used = session.get("used", [])
+        used_key = f"{scene_id}/{clicked_id}"
+        if used_key not in used:
+            used.append(used_key)
+        session["used"] = used
 
+        for hotspot in scene["hotspots"]:
+            if hotspot["id"] == clicked_id:
+                requires = hotspot.get("requires")
+                gives = hotspot.get("gives")
+
+                if gives and gives in flags:
+                    message = hotspot.get("done_text")
+                elif not has_all(flags, requires):
+                    message = hotspot.get("not_yet_text")
+                else:
+                    if gives:
+                        flags.append(gives)
+                    if hotspot.get("popup"):            # one-time image (recipe, key, ingredients)
+                        session["popup"] = hotspot["popup"]
+                    if hotspot["type"] == "exit":
+                        session["scene"] = hotspot["target"]
+                    message = hotspot.get("text")
+        
+        if message:
+            session["look_text"] = message
+        session["flags"] = flags
+        return redirect(url_for("play"))
+
+    # GET: draw the page -> decide which hotspots the player can see
+    flags = session.get("flags", [])
+    visible_hotspots = []
+
+    for hotspot in scene["hotspots"]:
+        # hidden: only show when player has everything required to SEE it
+        # (show_requires if the hotspot has one, otherwise its normal requires)
+        show_req = hotspot.get("show_requires", hotspot.get("requires"))
+        if hotspot.get("hidden") and not has_all(flags, show_req):
+            continue
+        # hide_when_done: stop showing when its flag has been given
+        if hotspot.get("hide_when_done") and hotspot.get("gives") in flags:
+            continue
+        visible_hotspots.append(hotspot)
+
+    # a pop-up image shows once, then is removed
+    # (read BEFORE the alt check below, so the alt can wait until the pop-up is closed)
+    popup = session.pop("popup", None)
+
+    # pick the default image and line; alt_dialogue overrides them if the requirements are met
+    #        but not while a pop-up is showing, so the reveal happens after it's clicked away
+    image = scene.get("image")
+    default_dialogue = scene["dialogue"]
+    alt = scene.get("alt_dialogue")
+    if alt and has_all(flags, alt["requires"]) and not popup:
+        default_dialogue = alt["text"]
+        if alt.get("image"):        # only swap the image if the alt has one
+            image = alt["image"]
+
+    # first room with sleeping people: show the sleeper line once, then remember it
+    # (skipped if a click message is showing, so the line isn't used up unseen)
+    if scene.get("first_sleeper_text") and "saw_sleepers" not in flags and "look_text" not in session:
+        default_dialogue = scene["first_sleeper_text"]
+        flags.append("saw_sleepers")
+        session["flags"] = flags        # save it, or it's lost when this request ends
+
+    # a click message (look_text) overrides the default, and is removed after showing once
+    dialogue = session.pop("look_text", default_dialogue)
+
+    # top bar: ingredients left to find, from reading the recipe until the cauldron is found
+    top_text = None
+    if "read_recipe" in flags and "found_cauldron" not in flags:
+        top_text = ingredient_text(flags)
+
+    # hotspots the player has clicked at least once (for ??? labels)
+    used = session.get("used", [])
+
+    return render_template("castle.html", scene=scene, scene_id=scene_id, dialogue=dialogue,
+                            image=image, hotspots=visible_hotspots, flags=flags,
+                            popup=popup, top_text=top_text, used=used)
+
+# play again: resets progress & starts over
+@app.route("/mysterious-castle/restart")
+def restart():
+    reset_game()
+    return redirect(url_for("play"))
+
+# resets progress, leaves game, goes to blog home page
+@app.route("/mysterious-castle/home")
+def leave_castle():
+    reset_game()
+    return redirect(url_for("index"))
 
 # NEEDS to stay at BOTTOM of file
 # Runs when file is started with "python app.py"
