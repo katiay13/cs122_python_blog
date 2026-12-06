@@ -2,10 +2,170 @@
 
 {% block content %}
 
-<h1>Rookie</h1>
+<h3><mark>Rookie</mark></h3>
 
-<a href="{{ url_for('red_velvet') }}">Back to Red Velvet</a>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
+<div class="music-section">
+    <p class="music-subtitle">
+        Red Velvet’s fourth mini-album. One of their best mini-albums!
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rookie_red.jpeg') }}"
+            alt="Rookie Red"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rookie_hill.jpeg') }}"
+            alt="Rookie Hill"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rookie_irene.jpeg') }}"
+            alt="Rookie Irene"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rookie_wendy.jpeg') }}"
+            alt="Rookie Wendy"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rookie_joy.jpeg') }}"
+            alt="Rookie Joy"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rookie_yeri.jpeg') }}"
+            alt="Rookie yeri"
+            class="carousel-image">
+        </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>Rookie</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/69xdFGM7SJkbDf77s0gJEl?utm_source=generator&si=706ff771b3ac4023" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>One of the best bridges to ever exist.</p>
+        </div>
+        <div class="song-card">
+            <h3>Little Little</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1IAEhCKD6ZSjnDdeJgvXWA?utm_source=generator&si=f325d5ef22cf4fe5" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>No cause I actually love this song so much.</p>
+        </div>
+        <div class="song-card">
+            <h3>Happily Ever After</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7H1ly0lZJ9ebnci5B9t7Nh?utm_source=generator&si=0d7eda7921114572" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>Such a fun and upbeat song!!</p>
+        </div>
+        <div class="song-card">
+            <h3>Talk To Me</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/32ou07yoda0mO4lw9pPpzC?utm_source=generator&si=5dca42d9632b458f" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Early Ariana Grande core.</p>
+        </div>
+        <div class="song-card">
+            <h3>Body Talk</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3CihjB4pu58o2ititZw9Yg?utm_source=generator&si=23535b3271f64a95" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 8.5/10</p>
+            <p>A cute, slow-ish song!!</p>
+        </div>
+        <div class="song-card">
+            <h3>Last Love</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2OIENkx2TGwXbfGgxgs6Dt?utm_source=generator&si=e3570048c39a4c46" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>Such a pretty ballad!!</p>
+        </div>
+    </div>
+</div>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
 
-<p>Welcome to my album reviews!</p>
 
 {% endblock %}

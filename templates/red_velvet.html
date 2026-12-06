@@ -2,11 +2,13 @@
 
 {% block content %}
 
-<h1>Red Velvet Reviews</h1>
+<div class="image-section">
+        <h3><mark>Red Velvet Reviews</mark></h3>
+</div>
 
-<a href="{{ url_for('music_reviews') }}">Back to Music Reviews</a>
-
-<p>Welcome to my Red Velvet album reviews!</p>
+<div class="return-container">
+    <a href="{{ url_for('music_reviews') }}" class="return-button">Back to Music Reviews</a>
+</div>
 
 <div class="album-container">
 
@@ -14,10 +16,17 @@
         <h2><a href="{{ url_for('happiness_beNatural') }}">Happiness / Be Natural</a></h2>
 	<div class="album-images"</div>
             <img src="{{ url_for('static', filename='pictures/red_velvet/rv_happiness.jpeg') }}"
-                 alt="Happiness album cover">
+                 alt="Happiness album cover"
+                 width="400"
+                 height="400"
+                 style="object-fit: cover; border-radius: 15px;">
 
             <img src="{{ url_for('static', filename='pictures/red_velvet/rv_beNatural.jpeg') }}"
-                 alt="Be Natural album cover">
+                 alt="Be Natural album cover"
+                 width="400"
+                 height="400"
+                 style="object-fit: cover; border-radius: 15px;">
+
         </div>
         <p>Type of Album: Digital Singles</p>
         <p>Release Date: August 4, 2014 / October 13, 2014</p>
@@ -29,7 +38,10 @@
         <h2><a href="{{ url_for('ice_cream_cake') }}">Ice Cream Cake</a></h2>
         <img src="{{ url_for('static', filename='pictures/red_velvet/rv_iceCreamCake.jpeg') }}"
          alt="Ice Cream Cake album cover"
-         class="album-cover">
+         class="album-cover"
+         width="400"
+         height="400"
+         style="object-fit: cover; border-radius: 15px;">
         <p>Type of Album: Mini</p>
         <p>Release Date: March 17, 2015</p>
         <p>Favorite Song: Somethin Kinda Crazy | Automatic</p>
@@ -40,7 +52,10 @@
         <h2><a href="{{ url_for('the_red') }}">The Red</a></h2>
         <img src="{{ url_for('static', filename='pictures/red_velvet/rv_theRed.jpeg') }}"
          alt="The Red album cover"
-         class="album-cover">
+         class="album-cover"
+         width="400"
+         height="400"
+         style="object-fit: cover; border-radius: 15px;">
         <p>Type of Album: Full</p>
         <p>Release Date: September 9, 2015</p>
         <p>Favorite Song: Day 1 | Campfire | Time Slip</p>
@@ -104,28 +119,6 @@
     </div>
 
     <div class="review">
-        <h2><a href="{{ url_for('the_perfect_red_velvet') }}">The Perfect Red Velvet</a></h2>
-        <img src="{{ url_for('static', filename='pictures/red_velvet/rv_thePerfectRedVelvet.jpeg') }}"
-         alt="The Perfect Red Velvet album cover"
-         class="album-cover">
-        <p>Type of Album: Repackage</p>
-        <p>Release Date: January 29, 2018</p>
-        <p>Favorite Song: Look | Bad Boy | Kingdom Come</p>
-        <p>Overall Rating: 10/10</p>
-    </div>
-
-    <div class="review">
-        <h2><a href="{{ url_for('cookie_jar') }}">#Cookie Jar</a></h2>
-        <img src="{{ url_for('static', filename='pictures/red_velvet/rv_cookieJar.jpeg') }}"
-         alt="#Cookie Jar album cover"
-         class="album-cover">
-        <p>Type of Album: Japanese Mini</p>
-        <p>Release Date: July 4, 2018</p>
-        <p>Favorite Song: Aitai-tai | #Cookie Jar</p>
-        <p>Overall Rating: 6.5/10</p>
-    </div>
-
-    <div class="review">
         <h2><a href="{{ url_for('rbb') }}">RBB</a></h2>
         <img src="{{ url_for('static', filename='pictures/red_velvet/rv_rbb.jpeg') }}"
          alt="RBB album cover"
@@ -137,28 +130,6 @@
     </div>
 
     <div class="review">
-        <h2><a href="{{ url_for('finale') }}">ReVe Festival: Finale</a></h2>
-        <img src="{{ url_for('static', filename='pictures/red_velvet/rv_finale.jpeg') }}"
-         alt="ReVe Festival: Finale album cover"
-         class="album-cover">
-        <p>Type of Album: Compilation</p>
-        <p>Release Date: December 23, 2019</p>
-        <p>Favorite Song: Eyes Locked, Hands Locked | LP | Sunny Side Up! | In & Out </p>
-        <p>Overall Rating: 10/10</p>
-    </div>
-
-    <div class="review">
-        <h2><a href="{{ url_for('queendom') }}">Queendom</a></h2>
-        <img src="{{ url_for('static', filename='pictures/red_velvet/rv_queendom.jpeg') }}"
-         alt="Queendom album cover"
-         class="album-cover">
-        <p>Type of Album: Mini</p>
-        <p>Release Date: August 16, 2021</p>
-        <p>Favorite Song: Pushin' N Pullin' | Knock on Wood</p>
-        <p>Overall Rating: 8/10</p>
-    </div>
-
-    <div class="review">
         <h2><a href="{{ url_for('feel_my_rhythm') }}">The ReVe Festival 2022 - Feel My Rhythm</a></h2>
         <img src="{{ url_for('static', filename='pictures/red_velvet/rv_feelMyRhythm.jpeg') }}"
          alt="The ReVe Festival 2022 - Feel My Rhythm album cover"
@@ -167,28 +138,6 @@
         <p>Release Date: March 21, 2022</p>
         <p>Favorite Song: Good, Bad, Ugly | BAMBOLEO | Beg For Me</p>
         <p>Overall Rating: 10/10</p>
-    </div>
-
-    <div class="review">
-        <h2><a href="{{ url_for('birthday') }}">The ReVe Festival 2022 - Birthday</a></h2>
-        <img src="{{ url_for('static', filename='pictures/red_velvet/rv_birthday.jpeg') }}"
-         alt="The ReVe Festival 2022 - Birthday album cover"
-         class="album-cover">
-        <p>Type of Album: Mini</p>
-        <p>Release Date: November 28, 2022</p>
-        <p>Favorite Song: Zoom, BYE BYE</p>
-        <p>Overall Rating: 8/10</p>
-    </div>
-
-    <div class="review">
-        <h2><a href="{{ url_for('chill_kill') }}">Chill Kill</a></h2>
-        <img src="{{ url_for('static', filename='pictures/red_velvet/rv_chillKill.jpeg') }}"
-         alt="Chill Kill album cover"
-         class="album-cover">
-        <p>Type of Album: Full</p>
-        <p>Release Date: November 13, 2023</p>
-        <p>Favorite Song: Undrewater | Bulldozer | Iced Coffee</p>
-        <p>Overall Rating: 8/10</p>
     </div>
 
     <div class="review">
@@ -213,6 +162,10 @@
         <p>Overall Rating: 8/10</p>
     </div>
 
+</div>
+
+<div class="return-container">
+    <a href="{{ url_for('music_reviews') }}" class="return-button">Back to Music Reviews</a>
 </div>
 
 {% endblock %}

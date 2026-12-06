@@ -2,10 +2,180 @@
 
 {% block content %}
 
-<h1>Russian Roulette</h1>
+<h3><mark>Russian Roulette</mark></h3>
 
-<a href="{{ url_for('red_velvet') }}">Back to Red Velvet</a>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
 
-<p>Welcome to my album reviews!</p>
+<div class="music-section">
+    <p class="music-subtitle">
+        Red Velvet’s third mini-album. Such a cute concept and sound!
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rr_altCover.jpeg') }}"
+            alt="Russian Roulette Alt Cover"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rr_bed.jpeg') }}"
+            alt="Russian Roulette Bed"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rr_cute.jpeg') }}"
+            alt="Russian Roulette Cute"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rr_funHair.jpeg') }}"
+            alt="Russian Roulette Fun Hair"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rr_gym.jpeg') }}"
+            alt="Russian Roulette Gym"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rr_joy.jpeg') }}"
+            alt="Russian Roulette Joy"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/rr_irene.jpeg') }}"
+            alt="Russian Roulette Irene"
+            class="carousel-image">
+
+        </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>Russian Roulette</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5HiSc2ZCGn8L3cH3qSwzBT?utm_source=generator&si=f135fc42765b4242" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Cutest song ever. Love the music video and song so much!!</p>
+        </div>
+        <div class="song-card">
+            <h3>Lucky Girl</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/22v5j98MRwc6p5KgwHvpBZ?utm_source=generator&si=82e7bd0f9f554940" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>I am a lucky girl :3.</p>
+        </div>
+        <div class="song-card">
+            <h3>Bad Dracula</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4z5aqQOYYsvjXuXjjhKVJ2?utm_source=generator&si=c8af66ef7c4243c4" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>Such a fun and cute song!!</p>
+        </div>
+        <div class="song-card">
+            <h3>Sunny Afternoon</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3G6iqKcRzEYwSu9zE2qAMW?utm_source=generator&si=10f3555c55944330" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>This song really does remind me of a sunny afternoon with the sun hitting my face.</p>
+        </div>
+        <div class="song-card">
+            <h3>Fool</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/21C7B7PWYDW00czamOjleO?utm_source=generator&si=783b6c550f9e48cb" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>A cute little song!</p>
+        </div>
+        <div class="song-card">
+            <h3>Some Love</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5n8SuNZuDaElJQMt0ySzCf?utm_source=generator&si=02a9b4feafe642dd" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 8.5/10</p>
+            <p>The instrumental sounds so good!</p>
+        </div>
+        <div class="song-card">
+            <h3>My Dear</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6s25gIYsBc8oF0VQFK7wzt?utm_source=generator&si=b7b4047d62c34e98" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>I love this song so much, it’s so cute!!</p>
+        </div>
+    </div>
+</div>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
 
 {% endblock %}

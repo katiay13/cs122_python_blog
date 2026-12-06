@@ -2,10 +2,138 @@
 
 {% block content %}
 
-<h1>ELEVEN</h1>
+<h3><mark>ELEVEN</mark></h3>
 
-<a href="{{ url_for('ive') }}">Back to IVE</a>
+<div class="return-container">
+    <a href="{{ url_for('ive') }}" class="return-button">Back to IVE</a>
+</div>
+<div class="music-section">
+    <p class="music-subtitle">
+        IVE’s debut single!
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/ive/e3.jpeg') }}"
+            alt="ELEVEN"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/ive/e1.jpeg') }}"
+            alt="ELEVEN"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/ive/e2.jpeg') }}"
+            alt="ELEVEN"
+            class="carousel-image">
+        </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>ELEVEN</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7n2FZQsaLb7ZRfRPfEeIvr?utm_source=generator&si=81800c3a78b44dc7" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 7/10</p>
+            <p>It’s an okay song, but it’s not my favorite!</p>
+        </div>
+        <div class="song-card">
+            <h3>Take It</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/70EfheCNy3zOrcT2meMQ1g?utm_source=generator&si=f68205ca309e4156" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>ONE OF MY FAV SONGS EVER!!</p>
+        </div>
+    </div>
+</div>
+<div class="return-container">
+    <a href="{{ url_for('ive') }}" class="return-button">Back to IVE</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
 
-<p>Welcome to my album reviews!</p>
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
+
 
 {% endblock %}

@@ -1,12 +1,30 @@
 {% extends "base.html" %}
 
+<!-- creates subheading for the website to change instead of staying as "The Pythonistas"  -->
+{% block title %}Music Reviews{% endblock %}
+
+<!-- this page's own stylesheet -->
+ {% block extra_css %}
+ <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+ {% endblock %}
+
 {% block content %}
 
-<h1>Music Reviews</h1>
+<div class="image-banner">
 
-<p>K-Pop Reviews! :3</p>
+    <h1>Music Reviews</h1>
 
-<p>** I will be reviewing select albums from the artists mentioned below. Click on the artist name to arrive to webpage dedicated to each artist's album reviews! **</p>
+    <p class="page-subtitle">
+        ✿ K-Pop Reviews! :3 ✿
+    </p>
+
+    <p class="page-description">
+        Welcome to my music corner! ♡
+        Here I will explore some of my favorite K-Pop artists and their albums!
+        Click on an artist to look at my reviews! 
+    </p>
+
+</div>
 
 <div class="review-container">
     <div class="review">
@@ -14,7 +32,9 @@
 
         <img src="{{ url_for('static', filename='pictures/red_velvet/gingham_ot5.jpeg') }}"
              alt="Red Velvet"
-             width="300">
+             width="400"
+	     height="400"
+             style="object-fit: cover; border-radius: 15px;">
 
         <p>Red Velvet is a 5-member South Korean girl group that debuted under SM Entertainment on August 1, 2014. Originally they debuted with 4 members (Irene, Seulgi, Wendy, and Joy), but in March 2015 
 the fifth and final member, Yeri, joined the group.</p>
@@ -27,7 +47,9 @@ the fifth and final member, Yeri, joined the group.</p>
 
         <img src="{{ url_for('static', filename='pictures/enhypen/yoi_ot7.jpeg') }}"
              alt="ENHYPEN"
-             width="300">
+             width="400"
+             height="400"
+             style="object-fit: cover; border-radius: 15px;">
 
         <p>ENHYPEN is a 7-member (in my heart) South Korean boy group that debuted under Belift Lab on November 30, 2020. Originally they debuted with 7 members (Heeseung, Jay, Jake, Sunghoon, Sunoo, 
 Jungwon, and Ni-ki). On March 10, 2026 Heeseung (now known as Evan) left the group to pursue solo activities.</p>
@@ -40,7 +62,9 @@ Jungwon, and Ni-ki). On March 10, 2026 Heeseung (now known as Evan) left the gro
 
         <img src="{{ url_for('static', filename='pictures/ive/bright_ot6.jpeg') }}"
              alt="IVE"
-             width="300">
+             width="400"
+             height="400"
+             style="object-fit: cover; border-radius: 15px;">
 
         <p>IVE is a 6-member South Korean girl group that debuted under Starship Entertainment on December 1, 2021. They debuted with 6 members (Gaeul, Yujin, Rei, Wonyoung, Liz, and Leeseo).</p>
 

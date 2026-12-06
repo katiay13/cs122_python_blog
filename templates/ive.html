@@ -2,11 +2,13 @@
 
 {% block content %}
 
-<h1>IVE Reviews</h1>
+<div class="image-section">
+    <h3><mark>IVE Reviews</mark></h3>
+</div>
 
-<a href="{{ url_for('music_reviews') }}">Back to Music Reviews</a>
-
-<p>Welcome to my IVE album reviews!</p>
+<div class="return-container">
+    <a href="{{ url_for('music_reviews') }}" class="return-button">Back to Music Reviews</a>
+</div>
 
 <div class="album-container">
 
@@ -33,72 +35,6 @@
     </div>
 
     <div class="review">
-        <h2><a href="{{ url_for('after_like') }}">After LIKE</a></h2>
-        <img src="{{ url_for('static', filename='pictures/ive/ive_afterLike.jpeg') }}"
-         alt="After LIKE album cover"
-         class="album-cover">
-        <p>Type of Album: Single</p>
-        <p>Release Date: August 22, 2022</p>
-        <p>Favorite Song: After LIKE</p>
-        <p>Rating: 8/10</p>
-    </div>
-
-    <div class="review">
-        <h2><a href="{{ url_for('i_ve') }}">I've IVE</a></h2>
-        <img src="{{ url_for('static', filename='pictures/ive/ive_ive.jpeg') }}"
-         alt="I've IVE album cover"
-         class="album-cover">
-        <p>Type of Album: Full</p>
-        <p>Release Date: April 10, 2023</p>
-        <p>Favorite Song: Cherish | Hypnosis | Mine | Heroine</p>
-        <p>Rating: 7/10</p>
-    </div>
-
-    <div class="review">
-        <h2><a href="{{ url_for('mine') }}">IVE MINE</a></h2>
-        <img src="{{ url_for('static', filename='pictures/ive/ive_mine.jpeg') }}"
-         alt="I'VE MINE album cover"
-         class="album-cover">
-        <p>Type of Album: Mini</p>
-        <p>Release Date: October 13, 2023</p>
-        <p>Favorite Song: Either Way | OTT</p>
-        <p>Rating: 8.5/10</p>
-    </div>
-
-    <div class="review">
-        <h2><a href="{{ url_for('switch') }}">IVE SWITCH</a></h2>
-        <img src="{{ url_for('static', filename='pictures/ive/ive_switch.jpeg') }}"
-         alt="IVE SWITCH album cover"
-         class="album-cover">
-        <p>Type of Album: Mini</p>
-        <p>Release Date: April 29, 2024</p>
-        <p>Favorite Song: WOW | RESET</p>
-        <p>Rating: 8/10</p>
-    </div>
-
-    <div class="review">
-        <h2><a href="{{ url_for('empathy') }}">IVE EMPATHY</a></h2>
-        <img src="{{ url_for('static', filename='pictures/ive/ive_empathy.jpeg') }}"
-         alt="IVE EMPATHY album cover"
-         class="album-cover">
-        <p>Type of Album: Mini</p>
-        <p>Release Date: February 3, 2025</p>
-        <p>Favorite Song: FLU | TKO</p>
-        <p>Rating: 8.5/10</p>
-    </div>
-
-    <div class="review">
-        <h2><a href="{{ url_for('secret') }}">IVE SECRET</a></h2>
-        <img src="{{ url_for('static', filename='pictures/ive/ive_secret.jpeg') }}"
-         alt="IVE SECRET album cover"
-         class="album-cover">
-        <p>Type of Album: Mini</p>
-        <p>Release Date: August 25, 2025</p>
-        <p>Favorite Song: ♥ Beats | Midnight Kiss</p>
-        <p>Rating: 8/10</p>
-    </div>
-
-    <div class="review">
         <h2><a href="{{ url_for('revive') }}">REVIVE+</a></h2>
         <img src="{{ url_for('static', filename='pictures/ive/ive_revive.jpeg') }}"
          alt="REVIVE+ album cover"
@@ -120,6 +56,10 @@
         <p>Rating: ?/10</p>
     </div>
 
+</div>
+
+<div class="return-container">
+    <a href="{{ url_for('music_reviews') }}" class="return-button">Back to Music Reviews</a>
 </div>
 
 {% endblock %}

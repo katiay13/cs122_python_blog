@@ -2,10 +2,151 @@
 
 {% block content %}
 
-<h1>THE SIN: PARALLEL WORLD</h1>
+<h3><mark>THE SIN: PARALLEL WORLD</mark></h3>
 
-<a href="{{ url_for('enhypen') }}">Back to ENHYPEN</a>
+<div class="return-container">
+    <a href="{{ url_for('enhypen') }}" class="return-button">Back to ENHYPEN</a>
+</div>
 
-<p>Welcome to my album reviews!</p>
+<div class="music-section">
+    <p class="music-subtitle">
+        ENHYPEN’s spin-off single for The Sin series!
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/enhypen/pw4.jpeg') }}"
+            alt="PW"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/enhypen/pw5.jpeg') }}"
+            alt="PW"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/enhypen/pw1.jpeg') }}"
+            alt="PW"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/enhypen/pw2.jpeg') }}"
+            alt="PW"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/enhypen/pw3.jpeg') }}"
+            alt="PW"
+            class="carousel-image">
+   </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>I Want You</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2C9poZVeujCvZsZ7RmI0gZ?utm_source=generator&si=0628e54cb0114c44" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Such a pretty song!!</p>
+        </div>
+        <div class="song-card">
+            <h3>Don’t Stop</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/13k5fmJU8UuWgOajxLMa3N?utm_source=generator&si=29f33ae32f094733" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>ONE OF MY FAV SONGS EVER!!</p>
+        </div>
+        <div class="song-card">
+            <h3>ILY Season</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5XUR7L7F9WX6ZSN9Jyk69I?utm_source=generator&si=8a38e243d8374acb" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>Such a cute song!</p>
+        </div>
+    </div>
+</div>
+<div class="return-container">
+    <a href="{{ url_for('enhypen') }}" class="return-button">Back to ENHYPEN</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
+
 
 {% endblock %}

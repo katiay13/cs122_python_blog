@@ -2,11 +2,204 @@
 
 {% block content %}
 
-<h1>REVIVE+</h1>
+<h3><mark>REVIVE+</mark></h3>
 
-<a href="{{ url_for('ive') }}">Back to IVE</a>
+<div class="return-container">
+    <a href="{{ url_for('ive') }}" class="return-button">Back to IVE</a>
+</div>
 
-<p>Welcome to my album reviews!</p>
+<div class="music-section">
+    <p class="music-subtitle">
+        IVE’s first time releasing member solo music!
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/ive/r3.jpeg') }}"
+            alt="Revive"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/ive/r2.jpeg') }}"
+            alt="Revive"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/ive/r1.jpeg') }}"
+            alt="Revive"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/ive/r4.jpeg') }}"
+            alt="Revive"
+            class="carousel-image">
+        </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>BLACKHOLE</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0ITUAjt6O8FIzGPHNQpvKu?utm_source=generator&si=452cbfa1cbe4455b" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 8/10</p>
+            <p>I like this song!</p>
+        </div>
+        <div class="song-card">
+            <h3>BANG BANG</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5VtwUrgljtOyBa773AGSr4?utm_source=generator&si=24706b1c4b314b0e" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>This song is really addictive.</p>
+        </div>
+        <div class="song-card">
+            <h3>Hush</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0mHw54pVj1X5N7JxsPypFP?utm_source=generator&si=92035d15b4cc4ade" width="100%" height="152" frameBorder="0" 
+allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>This song sounds sooo good!!</p>
+        </div>
+        <div class="song-card">
+            <h3>Stuck In Your Head</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1VLivvmEDvq5MpltFTs9Dp?utm_source=generator&si=ee0abfc036d84e8c" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>One of my favorite IVE songs!!</p>
+        </div>
+        <div class="song-card">
+            <h3>Fireworks</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1eKulh2Qn10MZWnKPdkYbm?utm_source=generator&si=bc3b0f5f074b49af" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 7.5/10</p>
+            <p>I like some parts of the song, but I don’t really like the beginning of it.</p>
+        </div>
+        <div class="song-card">
+            <h3>HOT COFFEE</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1PBvL2B7bQTVX1PZsHCC5H?utm_source=generator&si=b844f7eb6c754a9a" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Even though I prefer iced coffee, I do love this song!</p>
+        </div>
+        <div class="song-card">
+            <h3>8 (JANGWONYOUNG Solo)</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/62XO0fvwNWnInO9xqxuGCJ?utm_source=generator&si=e68d9a127ff948ff" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 8/10</p>
+            <p>It’s a cute song!</p>
+        </div>
+        <div class="song-card">
+            <h3>Odd (GAEUL Solo)</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4Sqi0WMJ6RrHx13WI2iV12?utm_source=generator&si=057f47e3837048f2" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>A nice, slow song!</p>
+        </div>
+        <div class="song-card">
+            <h3>Super ICY (LEESEO Solo)</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6ufr0FZFYyzbll3rIZlMEi?utm_source=generator&si=b397221aa0b24dd8" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 7/10</p>
+            <p>It’s an okay song. It would suit a fashion game.</p>
+        </div>
+        <div class="song-card">
+            <h3>Unreal (LIZ Solo)</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5B9x9u2LVH4EuhYMjlotnU?utm_source=generator&si=4024467264334eac" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 6.5/10</p>
+            <p>It sounds like a decent Disney original song.</p>
+        </div>
+        <div class="song-card">
+            <h3>In Your Heart (REI Solo)</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5vM0ZUaQnkqurL7xP88kyC?utm_source=generator&si=13e1a2881aca4cc3" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>This song is so cute!! I love it!</p>
+        </div>
+        <div class="song-card">
+            <h3>Force (ANYUJIN Solo)</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/10AmXt6EfyzuSC4CCsji9O?utm_source=generator&si=c7ed02a5534d4403" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 8/10</p>
+            <p>It’s a nice song!</p>
+        </div>
+    </div>
+</div>
+<div class="return-container">
+    <a href="{{ url_for('ive') }}" class="return-button">Back to IVE</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
+
 
 {% endblock %}
 

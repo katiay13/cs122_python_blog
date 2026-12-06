@@ -2,10 +2,161 @@
 
 {% block content %}
 
-<h1>Velvet Summer</h1>
+<h3><mark>Velvet Summer</mark></h3>
 
-<a href="{{ url_for('red_velvet') }}">Back to Red Velvet</a>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
 
-<p>Welcome to my album reviews!</p>
+<div class="music-section">
+    <p class="music-subtitle">
+        Red Velvet’s most recent comeback!
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/vs_siren.jpeg') }}"
+            alt="VS Siren"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/vs_beach.jpeg') }}"
+            alt="VS Beach"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/vs_surf.jpeg') }}"
+            alt="VS Surf"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/vs_whiteFits.jpeg') }}"
+            alt="VS White Fits"
+            class="carousel-image">
+        </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>Surfin’ Boy</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3caqaSvtldUKLY5Fd5msk2?utm_source=generator&si=9cc5f83daddf42ea" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Such a cute song!!</p>
+        </div>
+        <div class="song-card">
+            <h3>Hot Girls Cold Vibe</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1PklJ2Jf4BbWSzbtZbrRvS?utm_source=generator&si=29d9083d267141c0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>If you get it, you get it.</p>
+        </div>
+        <div class="song-card">
+            <h3>Orchestra</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5otUuJ8uKaFWPdqEfzZNhl?utm_source=generator&si=05c05f7c195f4497" width="100%" height="152" frameBorder="0" 
+allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>I love this song.</p>
+        </div>
+        <div class="song-card">
+            <h3>Hula Hoop</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1R4FvVhU905EvR0edXW4PI?utm_source=generator&si=f830457c7d884cc1" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Such a cute song!!</p>
+        </div>
+        <div class="song-card">
+            <h3>Hawaii</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/408zlDrAaUU9k1WUlp9i6i?utm_source=generator&si=fea1cff3817048ca" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>Such a pretty song!!</p>
+        </div>
+    </div>
+</div>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
+
 
 {% endblock %}

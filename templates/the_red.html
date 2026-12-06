@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3><mark>The Red</mark></h3>
+
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
+<div class="music-section">
+    <p class="music-subtitle">
+        This is Red Velvet’s debut album. One of the best albums ever created in K-Pop history. The concept. The songs. It’s everything. This was the album that got me into Red Velvet.
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/theRed_fits.jpeg') }}"
+            alt="The Red Fits"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/theRed_bus.jpeg') }}"
+            alt="The Red Bus"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/theRed_line.jpeg') }}"
+            alt="The Red Line"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/theRed_groupPC.jpeg') }}"
+            alt="The Red Group PC"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/theRed_cute.jpeg') }}"
+            alt="The Red Cute"
+            class="carousel-image">
+        </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>Dumb Dumb</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/64iDjAuWDogVhuoWhKklF9?utm_source=generator&si=c4ffb93f0b8f4a74" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>This is a song that NEEDS to be played in a car. Like it just sounds amazing outside of one, BUT IN ONE. It’s perfect. This song is so silly I love it, like the random rap verse about Micheal Jackson? It’s what society needs.</p>
+        </div>
+        <div class="song-card">
+            <h3>Huff n Puff</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1LNFbKyhjwOk7eeBUVqvo3?utm_source=generator&si=6b4d78ab929d41ab" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 8/10</p>
+            <p>I love this song’s instrumental, it’s so good! I definitely recommend it!</p>
+        </div>
+        <div class="song-card">
+            <h3>Campfire</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7zevDPGnHofmT4sXeKW7QH?utm_source=generator&si=43768a44da4a4f02" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>This is one of my favorite songs ever. It just sounds SO good. I definitely recommend it.</p>
+        </div>
+        <div class="song-card">
+            <h3>Red Dress</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0ItGyAARjZ8tYxRjcDmgkt?utm_source=generator&si=102e14284c0c44ff" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>I really like this song!! Love the chorus!</p>
+        </div>
+        <div class="song-card">
+            <h3>Oh Boy</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3ts0OSZgdjOP0Uu1DvQK4h?utm_source=generator&si=0c10d22b147a41a8" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>The last chorus in this song is heavenly.</p>
+        </div>
+        <div class="song-card">
+            <h3>Lady’s Room</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6f48SDPW5xu6gUsfLaHOZi?utm_source=generator&si=1e6c1e47c13d4fee" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>This song is just so cute I #luv it.</p>
+        </div>
+        <div class="song-card">
+            <h3>Time Slip</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7q2qLI13TejYkBr4A5ZhEJ?utm_source=generator&si=eba1b7e811a14112" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>I LOVE this song. The chorus is absolutely amazing.</p>
+        </div>
+        <div class="song-card">
+            <h3>Don’t U Wait No More</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6RKpcgjYeiC5crivVGNNrZ?utm_source=generator&si=8c85f2c351ab4200" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>This song is so cute, but it can get a bit repetitive.</p>
+        </div>
+        <div class="song-card">
+            <h3>Day 1</h3>
+           <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/74muMkVdMYoR65lhmdzy13?utm_source=generator&si=0104f262aaa44fb0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>This is the first ever Red Velvet song that I heard, so it’ll always hold a special place in my heart. It’s the perfect song for a shoujo anime opening.</p>
+        </div>
+        <div class="song-card">
+            <h3>Cool World</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1VfZX787b6l88hpvOXcSXp?utm_source=generator&si=169ede9961814174" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>This song makes me feel so nostalgic.</p>
+        </div>
+    </div>
+</div>
+
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
+{% endblock %}
+

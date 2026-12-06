@@ -2,10 +2,185 @@
 
 {% block content %}
 
-<h1>ROMANCE: UNTOLD</h1>
+<h3><mark>ROMANCE: UNTOLD</mark></h3>
 
-<a href="{{ url_for('enhypen') }}">Back to ENHYPEN</a>
+<div class="return-container">
+    <a href="{{ url_for('enhypen') }}" class="return-button">Back to ENHYPEN</a>
+</div>
 
-<p>Welcome to my album reviews!</p>
+<div class="music-section">
+    <p class="music-subtitle">
+        ENHYPEN’s best conceptual album!
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/enhypen/ru4.jpeg') }}"
+            alt="RU"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/enhypen/ru2.jpeg') }}"
+            alt="RU"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/enhypen/ru1.jpeg') }}"
+            alt="RU"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/enhypen/ru3.jpeg') }}"
+            alt="RU"
+            class="carousel-image">
+        </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>Moonstruck</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3gYWGRS64XrGSrjD3vvtga?utm_source=generator&si=f30d0492314a474d" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Such a pretty song!!</p>
+        </div>
+        <div class="song-card">
+            <h3>XO (Only If You Say Yes)</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3RkSwrsIadAvqVtMp5yhaB?utm_source=generator&si=2a43ed692c0b4b57" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Such a cute song!</p>
+        </div>
+        <div class="song-card">
+            <h3>Your Eyes Only</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2DJRPYt6QLeYlU6xzdSW5p?utm_source=generator&si=cc25e59c450942ee" width="100%" height="152" frameBorder="0" 
+allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>I LOVE this song.</p>
+        </div>
+        <div class="song-card">
+            <h3>Hundred Broken Hearts</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3UIEaJs7OfXpcFSoQhqNC0?utm_source=generator&si=fe137f14226d499c" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>Such a cutesy song!</p>
+        </div>
+        <div class="song-card">
+            <h3>Brought The Heat Back</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3ivdlmTbUSv5JN9W8Tk9V1?utm_source=generator&si=4bdf4677a4044147" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>I love the instrumental for this song!</p>
+        </div>
+        <div class="song-card">
+            <h3>Paranormal</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1tLq6MZA5Lqpms4AZ4CcrG?utm_source=generator&si=e822702e87084975" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>An amazing song to watch be performed!</p>
+        </div>
+        <div class="song-card">
+            <h3>Royalty</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2DPq5UkMuc7eN2NFHjGPNn?utm_source=generator&si=4daaf0e82c684435" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>Such a cute song!</p>
+        </div>
+        <div class="song-card">
+            <h3>Highway 1009</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2DPq5UkMuc7eN2NFHjGPNn?utm_source=generator&si=4daaf0e82c684435" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>Such a cutesy song!</p>
+        </div>
+        <div class="song-card">
+            <h3>XO (Only If You Say Yes) (English Ver.) Feat. JVKE</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5iyoxIdoTDX7gp8o5dkP3Y?utm_source=generator&si=4e4bde2514294dca" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Sounds good in both languages! I really liked the feature as well!</p>
+        </div>
+    </div>
+</div>
+<div class="return-container">
+    <a href="{{ url_for('enhypen') }}" class="return-button">Back to ENHYPEN</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
+
 
 {% endblock %}

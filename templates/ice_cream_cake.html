@@ -2,10 +2,214 @@
 
 {% block content %}
 
-<h1>Ice Cream Cake</h1>
+<h3><mark>Ice Cream Cake</mark></h3>
 
-<a href="{{ url_for('red_velvet') }}">Back to Red Velvet</a>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
 
-<p>Welcome to my album reviews!</p>
+<div class="music-section">
+
+    <p class="music-subtitle">
+    
+    This is Red Velvet's debut mini-album! In this album, they introduce their fifth and final member Yeri. This mini is so good, both conceptually and sonically. In this release they maintained the dual concept title tracks, just like they did with Happiness/Be Natural. The main title track from this mini is Ice Cream Cake and the secondary title track is Automatic. I love this release so much. All of the songs are amazing!! I also love how all of them had blonde hair this era, it just looks amazing. Especially with all the different shades of blonde!
+    </p>
+
+</div>
+
+<div class="carousel-container">
+
+     <h2>♡ Concept Photos ♡</h2>
+
+     <div class="carousel">
+
+         <div class="carousel-images">
+
+            <img src="{{ url_for('static', filename='pictures/red_velvet/icc_colorSweaters.jpeg') }}"
+            alt="ICC Color Sweater"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/icc_sweaterSitting.jpeg') }}"
+            alt="ICC Sweater Sitting"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/icc_musicShow.jpeg') }}"
+            alt="ICC Music Show"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/icc_automaticTable.jpeg') }}"
+            alt="ICC Automatic Table"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/icc_automaticCar.jpeg') }}"
+            alt="ICC Automatic Car"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/icc_blurryFurJackets.jpeg') }}"
+            alt="ICC Blurry Fur Jackets"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/icc_furJackets.jpeg') }}"
+            alt="ICC Fur Jackets"
+            class="carousel-image">
+
+        </div>
+
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+
+    </div>
+
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+
+</div>
+
+<div class="music-section">
+
+    <h2>Songs from this release!</h2>
+
+    <div class="song-grid">
+
+        <div class="song-card">
+
+            <h3>Ice Cream Cake</h3>
+
+	    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5vCuawHQ8Poch1odz9JDpB?utm_source=generator&si=4fac78b5e8ce47f7" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+            <p>Rating: 9/10</p>
+            <p>I really like this song! It's so addicting and the dance is so cute. I consider this song to be Red Velvet's true debut, so it's definitely one of the best K-pop girl group debuts.</p>
+        </div>
+
+        <div class="song-card">
+            
+            <h3>Automatic</h3>
+            
+	    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/76DhGlPaJ112MHVs1PJMyX?utm_source=generator&si=a7a26fb997f54c3b" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+            <p>Rating: 10/10</p>
+            <p>This song is ABSOLUTELY AMAZING. Like no one else has released a song this good. I prefer this song from the two title tracks. I 1000% recommend this song.</p>
+        </div>
+
+        <div class="song-card">
+
+            <h3>Somethin Kinda Crazy</h3>
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4lsf2jQG0KVWBpGBISKRZk?utm_source=generator&si=11f3a8dc051d4631" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+            <p>Rating: 10/10</p>
+            <p>This song is so good and addictive. Whenever I listen to it I find myself humming the chorus. It's a nice slow-ish song and fits in so many different playlists.</p>
+        </div>
+
+        <div class="song-card">
+
+            <h3>Stupid Cupid</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4iFbnPMRkgyDcVekYgFsnp?utm_source=generator&si=4a5febf3dbaf48f2" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+            <p>Rating: 9/10</p>
+            <p>I really like this song! The only thing that I don't like sometimes is the instrumental gets a bit weird sometimes. But that's a part of the charm of the song!</p>
+        </div>
+
+        <div class="song-card">
+
+            <h3>Take It Slow</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/4hZShMUML4tIKWvxa2u7Ne?utm_source=generator&si=34ce1362609747cc" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+            <p>Rating: 10/10</p>
+            <p>This is like the perfect slow song, like it sounds straight out of a movie soundtrack. It's such a cute song and their voices sound amazing!</p>
+        </div>
+
+        <div class="song-card">
+
+            <h3>Candy</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6z1ycVYyjuc6DsnDe9SKBW?utm_source=generator&si=2354af8819084c17" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+            <p>Rating: 10/10</p>
+            <p>I love the instrumental for this song, it's actually amazing. The harmonies sound soooo good too. I just love it!</p>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
+
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
 
 {% endblock %}

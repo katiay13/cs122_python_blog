@@ -2,11 +2,171 @@
 
 {% block content %}
 
-<h1>Looks Can Kill</h1>
+<h3><mark>Looks Can Kill</mark></h3>
 
-<a href="{{ url_for('ive') }}">Back to IVE</a>
+<div class="return-container">
+    <a href="{{ url_for('ive') }}" class="return-button">Back to IVE</a>
+</div>
 
-<p>Welcome to my album reviews!</p>
+<div class="music-section">
+    <p class="music-subtitle">
+        IVE’s most recent release!
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/ive/lck4.jpeg') }}"
+            alt="LCK"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/ive/lck2.jpeg') }}"
+            alt="LCK"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/ive/lck1.jpeg') }}"
+            alt="LCK"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/ive/lck5.jpeg') }}"
+            alt="LCK"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/ive/lck3.jpeg') }}"
+            alt="LCK"
+            class="carousel-image">
+        </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>Looks Can Kill</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/47a5QAoyLzC8MwG49hbo76?utm_source=generator&si=29d4b9665ae54057" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9.5/10</p>
+            <p>I really like this song!</p>
+        </div>
+        <div class="song-card">
+            <h3>Mirror Mirror</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5428uErjDR48984BaNTXYW?utm_source=generator&si=b20c4b1fe47a4e2a" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>This song sounds hauntingly pretty.</p>
+        </div>
+        <div class="song-card">
+            <h3>SNAKESKIN</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/59nquU67wTyjITfAoxM1Oj?utm_source=generator&si=e9bb973c445a4b8d" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-
+picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>This song sounds sooo good!!</p>
+        </div>
+        <div class="song-card">
+            <h3>CRUMBS</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0z0UyzMHqtNX2mOszSSaxb?utm_source=generator&si=6e16f40ae00546c8" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>One of my favorite IVE songs!! I don’t care how cringe it is, I love it. And the music video looks were amazing!</p>
+        </div>
+        <div class="song-card">
+            <h3>Girls Girls Girls</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6tCdlXvD1hI2A75478KRfs?utm_source=generator&si=6df80e56f1e343cc" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 8.5/10</p>
+            <p>Such a cute, beachy song!</p>
+        </div>
+        <div class="song-card">
+            <h3>Glow Motion</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2Q5tTrK4WDTJTcW4F2Yfba?utm_source=generator&si=0ae5395ca74b4ee6" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Such a pretty song!</p>
+        </div>
+    </div>
+</div>
+<div class="return-container">
+    <a href="{{ url_for('ive') }}" class="return-button">Back to IVE</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
+
 
 {% endblock %}
 

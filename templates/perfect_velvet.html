@@ -2,10 +2,193 @@
 
 {% block content %}
 
-<h1>Perfect Velvet</h1>
+<h3><mark>Perfect Velvet</mark></h3>
 
-<a href="{{ url_for('red_velvet') }}">Back to Red Velvet</a>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
 
-<p>Welcome to my album reviews!</p>
+<div class="music-section">
+    <p class="music-subtitle">
+        Red Velvet’s second studio album. Such an amazing album! Best concept and sound ever!
+    </p>
+</div>
+<div class="carousel-container">
+     <h2>♡ Concept Photos ♡</h2>
+     <div class="carousel">
+         <div class="carousel-images">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/pv_red.jpeg') }}"
+            alt="Perfect Velvet Red"
+            class="carousel-image active">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/pv_rainbow.jpeg') }}"
+            alt="Perfect Velvet Rainbow"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/pv_cult.jpeg') }}"
+            alt="Perfect Velvet Cult"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/pv_joy.jpeg') }}"
+            alt="Perfect Velvet Joy"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/pv_yeri.jpeg') }}"
+            alt="Perfect Velvet Yeri"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/pv_stairs.jpeg') }}"
+            alt="Perfect Velvet Stairs"
+            class="carousel-image">
+            <img src="{{ url_for('static', filename='pictures/red_velvet/peakabook_red_ot5.jpeg') }}"
+            alt="Perfect Velvet OT5"
+            class="carousel-image">
+        </div>
+        <button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+    </div>
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+</div>
+<div class="music-section">
+    <h2>Songs from this release!</h2>
+    <div class="song-grid">
+        <div class="song-card">
+            <h3>Peek-A-Boo</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/42tFTth2jcF7iSo0RBjfJF?utm_source=generator&si=b2605b91956941ca" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>My favorite song ever. I love the final chorus so much!</p>
+        </div>
+        <div class="song-card">
+            <h3>Look</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/48Nd8rdc0WVG4rHTd76Mh6?utm_source=generator&si=aec8ba82b9de44d6" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>I feel like this song would be played at a disco.</p>
+        </div>
+        <div class="song-card">
+            <h3>I Just</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7BuFMtIknd3ewai0zhKhqb?utm_source=generator&si=60c7be1e7997407b" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>LOVE THIS SONG.</p>
+        </div>
+        <div class="song-card">
+            <h3>Kingdom Come</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/5XJEdVQ5jl3C3dFsV7kCTZ?utm_source=generator&si=f95137b4ac0a4785" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>Their most liked b-side for a reason!</p>
+        </div>
+        <div class="song-card">
+            <h3>My Second Date</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6z8QDsRU25QbckFUajl553?utm_source=generator&si=72fde60a66324f8a" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 7/10</p>
+            <p>She’s good… sometimes!</p>
+        </div>
+        <div class="song-card">
+            <h3>Attaboy</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1ni3URO3waGQI8R6GNZ6sz?utm_source=generator&si=edacb453783c4346" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>I’m being serious when I say I like this song a lot.</p>
+        </div>
+        <div class="song-card">
+            <h3>Perfect 10</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3OK4va42j6de25ZPNdI5kC?utm_source=generator&si=ac069e87a47f43c9" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>It’s called perfect 10 for a reason!</p>
+        </div>
+        <div class="song-card">
+            <h3>About Love</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2aSoUIBolhj734OqGn5ave?utm_source=generator&si=06760d74d1324905" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 10/10</p>
+            <p>The harmonies are so good!</p>
+        </div>
+        <div class="song-card">
+            <h3>Moonlight Melody</h3>
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/1WryFxHMRpm6SOl58n8BYz?utm_source=generator&si=e48efa48b3c74438" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <p>Rating: 9/10</p>
+            <p>A cute little ballad.</p>
+        </div>
+
+    </div>
+</div>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+    const dot = document.createElement("span");
+    dot.classList.add("dot");
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+    dotsContainer.appendChild(dot);
+});
+const dots = dotsContainer.querySelectorAll(".dot");
+function showSlide(index) {
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+</script>
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+function showSlide(index) {
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+function currentSlide(index) {
+    showSlide(index);
+}
+</script>
+
 
 {% endblock %}

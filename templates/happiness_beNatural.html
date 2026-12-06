@@ -2,10 +2,204 @@
 
 {% block content %}
 
-<h1>Happiness / Be Natural</h1>
+<h3><mark>Happiness / Be Natural</mark></h3>
 
-<a href="{{ url_for('red_velvet') }}">Back to Red Velvet</a>
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
 
-<p>Welcome to my album reviews!</p>
+<div class="music-section">
+
+    <p class="music-subtitle">
+        These two singles serve as Red Velvet's "debut," although the members themselves recognize their first release with Yeri as their official debut. These two singles were only released digitally and show Red Velvet's duality really well. Happiness being a good representation of their Red concept, and Be Natural being a good representation of their Velvet concept. Although the teasers look cheap at times and you can tell how their company rushed their debut, I love the visuals from this era. Overall an amazing debut!
+    </p>
+
+</div>
+
+<div class="carousel-container">
+
+     <h2>♡ Concept Photos ♡</h2>
+
+     <div class="carousel">
+
+         <div class="carousel-images">
+
+            <img src="{{ url_for('static', filename='pictures/red_velvet/happiness_bob.jpeg') }}"
+            alt="Happiness Bob"
+	    class="carousel-image active">
+
+            <img src="{{ url_for('static', filename='pictures/red_velvet/beNatural_horizontal.jpeg') }}"
+            alt="Be Natural Horizontal"
+	    class="carousel-image">
+
+            <img src="{{ url_for('static', filename='pictures/red_velvet/happiness_dipDye.jpeg') }}"
+            alt="Happiness Dip Dye"
+	    class="carousel-image">
+
+            <img src="{{ url_for('static', filename='pictures/red_velvet/beNatural_chair.jpeg') }}"
+            alt="Be Natural Chair"
+	    class="carousel-image">
+
+	</div>
+
+	<button class="carousel-button prev" onclick="changeSlide(-1)">
+            ❮
+        </button>
+
+        <button class="carousel-button next" onclick="changeSlide(1)">
+            ❯
+        </button>
+
+    </div>
+
+    <!-- carousel dots done below with JavaScript-->
+    <div class="carousel-dots"></div>
+
+</div>
+
+<div class="music-section">
+    
+    <h2>Songs from this release!</h2>
+
+    <div class="song-grid">
+
+        <div class="song-card">
+
+            <h3>Happiness</h3>
+
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6XP9L7di5JnOc9WaeAW8oe?utm_source=generator&si=a907211dd0484b83" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+	    <p>Rating: 9/10</p>
+	    <p>I love this song so much! It's such a mood booster. I recommend listening to this song in the car. It's definitely one of the best K-pop girl group debuts.</p>
+   
+        </div>
+
+        <div class="song-card">
+
+            <h3>Be Natural ft. TAEYONG</h3>
+
+	    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/41qLzxymjkp0R5vl3REb1S?utm_source=generator&si=69486d2816964495" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+	    <p>Rating: 10/10</p>
+	    <p>This song is a remake of an old S.E.S. song and it features TAEYONG from NCT. I LOVE this song, it's so amazing. I like it more than Happiness. The music video for this song is so nice too.</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="return-container">
+    <a href="{{ url_for('red_velvet') }}" class="return-button">Back to Red Velvet</a>
+</div>
+
+
+<script>
+
+let slideIndex = 0;
+
+const slides = document.querySelectorAll(".carousel-image");
+const dotsContainer = document.querySelector(".carousel-dots");
+
+// Automatically create one dot per picture
+slides.forEach((slide, index) => {
+
+    const dot = document.createElement("span");
+
+    dot.classList.add("dot");
+
+    dot.addEventListener("click", () => {
+        currentSlide(index);
+    });
+
+    dotsContainer.appendChild(dot);
+
+});
+
+const dots = dotsContainer.querySelectorAll(".dot");
+
+function showSlide(index) {
+
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    // Remove active styling from dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+
+    // Show selected picture and dot
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+
+function currentSlide(index) {
+    showSlide(index);
+}
+
+// Display first picture
+if (slides.length > 0) {
+    showSlide(0);
+}
+
+</script>
+
+<script>
+
+let slideIndex = 0;
+
+const slides = document.querySelectorAll(".carousel-image");
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index) {
+
+    // Wrap around when reaching the beginning or end
+    if (index >= slides.length) {
+        slideIndex = 0;
+    } else if (index < 0) {
+        slideIndex = slides.length - 1;
+    } else {
+        slideIndex = index;
+    }
+
+    // Hide all pictures
+    slides.forEach(slide => {
+        slide.classList.remove("active");
+    });
+
+    // Remove active styling from all dots
+    dots.forEach(dot => {
+        dot.classList.remove("active");
+    });
+
+    // Display selected picture
+    slides[slideIndex].classList.add("active");
+    dots[slideIndex].classList.add("active");
+}
+
+function changeSlide(direction) {
+    showSlide(slideIndex + direction);
+}
+
+function currentSlide(index) {
+    showSlide(index);
+}
+
+</script>
+
 
 {% endblock %}
